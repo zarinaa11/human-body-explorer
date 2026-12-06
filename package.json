@@ -1,0 +1,25 @@
+{
+  "name": "human-body-explorer",
+  "version": "1.0.0",
+  "description": "Human Body Explorer is an interactive educational web application designed to help students explore human anatomy, understand body systems, and test their knowledge through interactive quizzes.",
+  "main": "app.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/zarinaa11/human-body-explorer.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/zarinaa11/human-body-explorer/issues"
+  },
+  "homepage": "https://github.com/zarinaa11/human-body-explorer#readme",
+  "dependencies": {
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0"
+  }
+}

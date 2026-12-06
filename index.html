@@ -1,5 +1,7 @@
+
 <!DOCTYPE html>
-<!--Student Names and IDs:
+<!--
+Student Names and IDs:
 Kyrgyzbay Zarina — 240116052
 Batyrkhanuly Bekzhan — 240116071
 Baysalbayev Nurtolgan — 240116057
@@ -7,113 +9,125 @@ Baysalbayev Nurtolgan — 240116057
 Course: PED 379 — Web Programming
 Section: 05
 Assignment: Midterm 2 Project
-Project: Human Body Explorer -->
+Project: Human Body Explorer
+-->
 
-<!-- ============================================================
-     СТРУКТУРА СТРАНИЦЫ (одностраничный сайт с якорными ссылками):
-       1. Навигация (шапка)
-       2. Home (главный экран)
-       3. Anatomy (интерактивная анатомия)
-       4. Body Systems (системы организма)
-       5. Did You Know? (интересные факты)
-       6. Encyclopedia (поиск через Wikipedia)
-       7. Quiz (викторина)
-       8. Footer (подвал)
-     Вся логика (JS) подключается в самом низу через app.js
-     ============================================================ -->
+<!--
+СТРУКТУРА СТРАНИЦЫ:
+1. Navigation
+2. Home
+3. Interactive Anatomy
+4. Did You Know?
+5. Anatomy AI
+6. Interactive Quiz
+7. Footer
+
+Вся логика подключается через app.js.
+-->
 
 <html lang="en">
-
 <head>
-    <!-- Кодировка: нужна, чтобы символы вроде ✦ ♥ → отображались правильно -->
+    <!-- Кодировка страницы -->
     <meta charset="UTF-8">
-    <!-- Адаптивность: страница подстраивается под ширину экрана телефона -->
+
+    <!-- Адаптивность -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <!-- Описание страницы для поисковиков -->
-    <meta name="description" content="Explore human anatomy, body systems and interactive quizzes.">
+
+    <meta name="description" content="Explore human anatomy, learn with Anatomy AI and take interactive quizzes.">
 
     <title>Human Body Explorer</title>
-    <!-- Иконка вкладки браузера -->
+
     <link rel="icon" type="image/png" href="./assets/images/favicon.png">
+
     <!-- Подключение внешних стилей -->
     <link rel="stylesheet" href="styles.css">
 </head>
 
 <body>
 
-<!-- Общая обёртка сайта (удобно для общих фоновых стилей и ограничения ширины) -->
 <div class="site-shell">
 
     <!-- ==================== 1. NAVIGATION ==================== -->
-    <!-- Шапка сайта: логотип + меню + кнопка-бургер для мобильных -->
 
     <header class="nav-wrap">
+
         <nav class="nav container" aria-label="Main navigation">
 
-            <!-- Логотип: ссылка-якорь на секцию #home -->
+            <!-- Логотип -->
             <a href="#home" class="logo" aria-label="Human Body Explorer home">
+
                 <span class="logo-mark">
-                    <!-- Три пустых span — декоративные элементы, стилизуются в CSS -->
+
                     <span></span>
                     <span></span>
                     <span></span>
 
-                    <!-- SVG-иконка сердца внутри логотипа -->
                     <svg viewBox="0 0 28 28" aria-hidden="true">
                         <path d="M14 24s-9-5.2-9-12.1C5 7.5 10.3 6 14 10c3.7-4 9-2.5 9 1.9C23 18.8 14 24 14 24Z"/>
                     </svg>
+
                 </span>
 
                 <span class="logo-text">
                     Human Body <b>Explorer</b>
                 </span>
+
             </a>
 
-            <!-- Ссылки меню. id="nav-links" нужен, чтобы JS открывал/закрывал меню на телефоне -->
+            <!-- Ссылки меню -->
             <div class="nav-links" id="nav-links">
-                <!-- Каждая ссылка ведёт к секции с соответствующим id -->
+
                 <a href="#home">Home</a>
                 <a href="#anatomy">Anatomy</a>
-                <a href="#systems">Body Systems</a>
-                <a href="#encyclopedia">Encyclopedia</a>
+                <a href="#encyclopedia">Anatomy AI</a>
                 <a href="#quiz">Quiz</a>
 
-                <!-- Кнопка-призыв к действию (CTA) со стрелкой -->
                 <a class="button button-small nav-cta" href="#anatomy">
+
                     Start Learning
-                    <svg width="17" height="17" viewBox="0 0 24 24"
-                         fill="none" stroke="currentColor" stroke-width="2"
-                         stroke-linecap="round" stroke-linejoin="round"
+
+                    <svg width="17" height="17"
+                         viewBox="0 0 24 24"
+                         fill="none"
+                         stroke="currentColor"
+                         stroke-width="2"
+                         stroke-linecap="round"
+                         stroke-linejoin="round"
                          aria-hidden="true">
+
                         <path d="M5 12h14M14 7l5 5-5 5"/>
+
                     </svg>
+
                 </a>
+
             </div>
 
-            <!-- Кнопка-бургер (☰) для мобильного меню.
-                 aria-expanded меняется JS-ом: false = меню закрыто, true = открыто -->
-            <button class="menu-button" id="menu-button"
+            <!-- Мобильное меню -->
+            <button class="menu-button"
+                    id="menu-button"
                     type="button"
                     aria-expanded="false"
                     aria-controls="nav-links"
                     aria-label="Toggle navigation">
-                <!-- Три полоски бургера -->
+
                 <span></span>
                 <span></span>
                 <span></span>
+
             </button>
 
         </nav>
+
     </header>
 
     <main>
 
         <!-- ==================== 2. HOME ==================== -->
-        <!-- Главный экран: заголовок, кнопки, картинка человека с плавающими карточками -->
 
         <section class="hero" id="home">
 
-            <!-- Декоративные размытые пятна на фоне -->
+            <!-- Декоративные элементы -->
             <div class="hero-blob blob-one"></div>
             <div class="hero-blob blob-two"></div>
 
@@ -122,62 +136,91 @@ Project: Human Body Explorer -->
                 <!-- Левая колонка: текст и кнопки -->
                 <div class="hero-copy">
 
-                    <!-- Маленький бейдж над заголовком -->
                     <div class="eyebrow">
-                        <svg width="18" height="18" viewBox="0 0 24 24"
-                             fill="none" stroke="currentColor" stroke-width="2"
-                             stroke-linecap="round" stroke-linejoin="round"
+
+                        <svg width="18" height="18"
+                             viewBox="0 0 24 24"
+                             fill="none"
+                             stroke="currentColor"
+                             stroke-width="2"
+                             stroke-linecap="round"
+                             stroke-linejoin="round"
                              aria-hidden="true">
+
                             <path d="m12 3 1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3Z"/>
+
                             <path d="m19 16 .8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8L19 16Z"/>
+
                         </svg>
-                        Learn. Explore. Discover.
+
+                        Your Interactive Anatomy Journey
+
                     </div>
 
-                    <!-- Главный заголовок; span выделяет слова цветом через CSS -->
+                    <!-- Главный заголовок -->
                     <h1>
-                        Discover the Amazing <span>Human Body</span>
+                        Explore the Secrets of the
+                        <span>Human Body</span>
                     </h1>
 
                     <p>
-                        Explore organs, discover how body systems work,
-                        and test your knowledge through an exciting
-                        interactive learning experience.
+                        Discover how your body works, explore vital organs,
+                        and test your knowledge through interactive learning.
                     </p>
 
-                    <!-- Две кнопки: основная (анатомия) и второстепенная (квиз) -->
+                    <!-- Основные кнопки -->
                     <div class="hero-actions">
 
                         <a href="#anatomy" class="button">
-                            Explore Anatomy
-                            <svg width="19" height="19" viewBox="0 0 24 24"
-                                 fill="none" stroke="currentColor"
-                                 stroke-width="2" stroke-linecap="round"
-                                 stroke-linejoin="round" aria-hidden="true">
+
+                            Start Exploring
+
+                            <svg width="19" height="19"
+                                 viewBox="0 0 24 24"
+                                 fill="none"
+                                 stroke="currentColor"
+                                 stroke-width="2"
+                                 stroke-linecap="round"
+                                 stroke-linejoin="round"
+                                 aria-hidden="true">
+
                                 <path d="M5 12h14M14 7l5 5-5 5"/>
+
                             </svg>
+
                         </a>
 
                         <a href="#quiz" class="button button-secondary">
-                            <svg width="19" height="19" viewBox="0 0 24 24"
-                                 fill="none" stroke="currentColor"
-                                 stroke-width="2" stroke-linecap="round"
-                                 stroke-linejoin="round" aria-hidden="true">
+
+                            <svg width="19" height="19"
+                                 viewBox="0 0 24 24"
+                                 fill="none"
+                                 stroke="currentColor"
+                                 stroke-width="2"
+                                 stroke-linecap="round"
+                                 stroke-linejoin="round"
+                                 aria-hidden="true">
+
                                 <path d="M7 3h10a2 2 0 0 1 2 2v16H5V5a2 2 0 0 1 2-2Z"/>
                                 <path d="M9 8h6M9 12h4M9 16h6"/>
+
                             </svg>
+
                             Take a Quiz
+
                         </a>
 
                     </div>
 
-                    <!-- Блок с кружками-аватарами и коротким слоганом -->
+                    <!-- Блок с аватарами -->
                     <div class="student-note">
 
                         <div class="avatar-stack">
+
                             <span>A</span>
                             <span>M</span>
                             <span>J</span>
+
                         </div>
 
                         <p>
@@ -189,51 +232,63 @@ Project: Human Body Explorer -->
 
                 </div>
 
-                <!-- Правая колонка: иллюстрация человека и плавающие карточки органов -->
+                <!-- Правая колонка: иллюстрация человека -->
                 <div class="hero-visual">
 
-                    <!-- Орбиты и свечение вокруг персонажа (чисто декор) -->
                     <div class="orbit orbit-one"></div>
                     <div class="orbit orbit-two"></div>
                     <div class="character-halo"></div>
 
-                    <!-- Основная картинка с органами -->
                     <img src="assets/images/anatomy-character.png"
                          alt="Illustrated human body showing internal organs"
                          class="character">
 
-                    <!-- Плавающая карточка: Мозг -->
+                    <!-- Floating Brain Card -->
                     <div class="float-card float-brain">
-                        <!-- Иконка органа рисуется через CSS-фон (класс brain) -->
-                        <div class="organ-art brain" role="img"
-                             aria-label="Brain illustration"></div>
+
+                        <div class="organ-art brain"
+                             role="img"
+                             aria-label="Brain illustration">
+                        </div>
+
                         <span>
                             <b>Brain</b>
                             <small>Control center</small>
                         </span>
+
                     </div>
 
-                    <!-- Плавающая карточка: Сердце -->
+                    <!-- Floating Heart Card -->
                     <div class="float-card float-heart">
-                        <div class="organ-art heart" role="img"
-                             aria-label="Heart illustration"></div>
+
+                        <div class="organ-art heart"
+                             role="img"
+                             aria-label="Heart illustration">
+                        </div>
+
                         <span>
                             <b>Heart</b>
                             <small>100k beats/day</small>
                         </span>
+
                     </div>
 
-                    <!-- Плавающая карточка: Лёгкие -->
+                    <!-- Floating Lungs Card -->
                     <div class="float-card float-lungs">
-                        <div class="organ-art lungs" role="img"
-                             aria-label="Lungs illustration"></div>
+
+                        <div class="organ-art lungs"
+                             role="img"
+                             aria-label="Lungs illustration">
+                        </div>
+
                         <span>
                             <b>Lungs</b>
                             <small>Keep you breathing</small>
                         </span>
+
                     </div>
 
-                    <!-- Декоративные искорки и сетка из точек -->
+                    <!-- Декоративные искорки -->
                     <span class="sparkle s1">✦</span>
                     <span class="sparkle s2">✦</span>
                     <span class="dot-grid"></span>
@@ -242,37 +297,58 @@ Project: Human Body Explorer -->
 
             </div>
 
-            <!-- Нижний ряд из трёх карточек со статистикой сайта -->
+            <!-- Нижний ряд карточек -->
             <div class="container feature-row">
 
                 <article class="feature-card feature-pink">
-                    <div class="organ-art heart" role="img"
-                         aria-label="Heart illustration"></div>
+
+                    <div class="organ-art heart"
+                         role="img"
+                         aria-label="Heart illustration">
+                    </div>
+
                     <div>
+
                         <b>6</b>
                         <h3>Explore Organs</h3>
                         <p>Meet the amazing parts inside you</p>
+
                     </div>
+
                 </article>
 
                 <article class="feature-card feature-purple">
-                    <div class="organ-art brain" role="img"
-                         aria-label="Brain illustration"></div>
-                    <div>
-                        <b>6</b>
-                        <h3>Body Systems</h3>
-                        <p>See how your body works together</p>
+
+                    <div class="organ-art brain"
+                         role="img"
+                         aria-label="Brain illustration">
                     </div>
+
+                    <div>
+
+                        <b>Discover</b>
+                        <h3>Anatomy AI</h3>
+                        <p>Ask questions about the human body</p>
+
+                    </div>
+
                 </article>
 
                 <article class="feature-card feature-blue">
-                    <div class="organ-art lungs" role="img"
-                         aria-label="Lungs illustration"></div>
+
+                    <div class="organ-art lungs"
+                         role="img"
+                         aria-label="Lungs illustration">
+                    </div>
+
                     <div>
+
                         <b>315</b>
                         <h3>Quiz Questions</h3>
                         <p>Challenge what you have learned</p>
+
                     </div>
+
                 </article>
 
             </div>
@@ -280,130 +356,185 @@ Project: Human Body Explorer -->
         </section>
 
         <!-- ==================== 3. INTERACTIVE ANATOMY ==================== -->
-        <!-- Слева: тело с кликабельными точками (hotspots).
-             Справа: информация о выбранном органе (обновляется через anatomy.js) -->
 
         <section class="section anatomy-section" id="anatomy">
 
             <div class="container">
 
-                <!-- Заголовок секции (используется во всех секциях) -->
                 <div class="section-heading">
+
                     <span>Interactive anatomy</span>
+
                     <h2>Explore Your Body</h2>
-                    <p>Select an organ and discover what makes it extraordinary.</p>
+
+                    <p>
+                        Select an organ and discover
+                        what makes it extraordinary.
+                    </p>
+
                 </div>
 
                 <div class="anatomy-explorer">
 
-                    <!-- Левая панель: картинка тела + точки-кнопки -->
+                    <!-- Левая панель: тело и hotspots -->
                     <div class="body-panel">
 
-                        <!-- Подсказка с пульсирующей точкой -->
                         <div class="mini-label">
+
                             <span class="pulse-dot"></span>
+
                             Click a hotspot
+
                         </div>
 
                         <img src="assets/images/anatomy-character.png"
                              alt="Full body anatomy explorer with visible organs">
 
-                        <!-- Hotspot-кнопки. Позиция каждой задаётся в CSS (класс hotspot-...).
-                             data-organ — ключ органа, по нему JS находит данные.
-                             aria-pressed показывает, выбран ли орган -->
+                        <!-- Brain Hotspot -->
                         <button class="hotspot hotspot-brain"
-                                type="button" data-organ="brain"
-                                aria-label="Select Brain" aria-pressed="false">
+                                type="button"
+                                data-organ="brain"
+                                aria-label="Select Brain"
+                                aria-pressed="false">
+
                             <span></span>
+
                         </button>
 
+                        <!-- Lungs Hotspot -->
                         <button class="hotspot hotspot-lungs"
-                                type="button" data-organ="lungs"
-                                aria-label="Select Lungs" aria-pressed="false">
+                                type="button"
+                                data-organ="lungs"
+                                aria-label="Select Lungs"
+                                aria-pressed="false">
+
                             <span></span>
+
                         </button>
 
-                        <!-- Сердце выбрано по умолчанию (класс selected и aria-pressed="true") -->
+                        <!-- Heart selected by default -->
                         <button class="hotspot hotspot-heart selected"
-                                type="button" data-organ="heart"
-                                aria-label="Select Heart" aria-pressed="true">
+                                type="button"
+                                data-organ="heart"
+                                aria-label="Select Heart"
+                                aria-pressed="true">
+
                             <span></span>
                             <b>Heart</b>
+
                         </button>
 
+                        <!-- Liver Hotspot -->
                         <button class="hotspot hotspot-liver"
-                                type="button" data-organ="liver"
-                                aria-label="Select Liver" aria-pressed="false">
+                                type="button"
+                                data-organ="liver"
+                                aria-label="Select Liver"
+                                aria-pressed="false">
+
                             <span></span>
+
                         </button>
 
+                        <!-- Stomach Hotspot -->
                         <button class="hotspot hotspot-stomach"
-                                type="button" data-organ="stomach"
-                                aria-label="Select Stomach" aria-pressed="false">
+                                type="button"
+                                data-organ="stomach"
+                                aria-label="Select Stomach"
+                                aria-pressed="false">
+
                             <span></span>
+
                         </button>
 
+                        <!-- Kidneys Hotspot -->
                         <button class="hotspot hotspot-kidneys"
-                                type="button" data-organ="kidneys"
-                                aria-label="Select Kidneys" aria-pressed="false">
+                                type="button"
+                                data-organ="kidneys"
+                                aria-label="Select Kidneys"
+                                aria-pressed="false">
+
                             <span></span>
+
                         </button>
 
                     </div>
 
-                    <!-- Правая панель: описание выбранного органа.
-                         aria-live="polite" — скринридер зачитывает изменения текста -->
-                    <div class="organ-detail" id="organ-detail" aria-live="polite">
+                    <!-- Правая панель: информация об органе -->
+                    <div class="organ-detail"
+                         id="organ-detail"
+                         aria-live="polite">
 
                         <div class="organ-detail-top">
 
-                            <!-- Картинка органа (JS меняет класс: heart / brain / lungs ...) -->
-                            <div class="organ-art heart" id="organ-image"
-                                 role="img" aria-label="Heart illustration"></div>
+                            <div class="organ-art heart"
+                                 id="organ-image"
+                                 role="img"
+                                 aria-label="Heart illustration">
+                            </div>
 
-                            <span class="organ-chip">Selected organ</span>
+                            <span class="organ-chip">
+                                Selected organ
+                            </span>
 
                         </div>
 
                         <div class="detail-content">
 
-                            <p class="detail-overline">Meet your</p>
+                            <p class="detail-overline">
+                                Meet your
+                            </p>
 
-                            <!-- Эти элементы с id заполняются из JS при выборе органа -->
+                            <!-- Эти элементы обновляются через anatomy.js -->
                             <h3 id="organ-name">Heart</h3>
 
-                            <h4 id="organ-subtitle">A powerful living pump</h4>
+                            <h4 id="organ-subtitle">
+                                A powerful living pump
+                            </h4>
 
                             <p id="organ-description">
                                 This muscular organ pumps oxygen-rich blood
-                                through a network of vessels to every part of your body.
+                                through a network of vessels to every part
+                                of your body.
                             </p>
 
-                            <!-- Блок «Удивительный факт» -->
+                            <!-- Amazing fact -->
                             <div class="fact-callout">
 
                                 <span aria-hidden="true">
-                                    <svg width="21" height="21" viewBox="0 0 24 24"
-                                         fill="none" stroke="currentColor"
-                                         stroke-width="2" stroke-linecap="round"
+
+                                    <svg width="21" height="21"
+                                         viewBox="0 0 24 24"
+                                         fill="none"
+                                         stroke="currentColor"
+                                         stroke-width="2"
+                                         stroke-linecap="round"
                                          stroke-linejoin="round">
+
                                         <path d="m12 3 1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3Z"/>
+
                                     </svg>
+
                                 </span>
 
                                 <p>
+
                                     <b>Amazing fact</b>
+
                                     <span id="organ-fact">
                                         It beats around 100,000 times every day.
                                     </span>
+
                                 </p>
 
                             </div>
 
-                            <!-- Ссылка к энциклопедии; текст и поведение меняет JS -->
-                            <a class="text-link" id="organ-learn-more"
+                            <!-- Link to Anatomy AI -->
+                            <a class="text-link"
+                               id="organ-learn-more"
                                href="#encyclopedia">
+
                                 Learn more about the heart →
+
                             </a>
 
                         </div>
@@ -412,159 +543,154 @@ Project: Human Body Explorer -->
 
                 </div>
 
-                <!-- Сетка карточек органов: создаётся скриптом anatomy.js, в HTML она пустая -->
-
+                <!-- Generated by anatomy.js -->
                 <div class="organ-grid" id="organ-grid"></div>
 
             </div>
 
         </section>
 
-        <!-- ==================== 4. BODY SYSTEMS ==================== -->
-        <!-- Карточки систем организма + блок с подробностями выбранной системы -->
-
-        <section class="section systems-section" id="systems">
-
-            <div class="container">
-
-                <div class="section-heading">
-                    <span>Working together</span>
-                    <h2>How Your Body Works</h2>
-                    <p>Explore six incredible systems that cooperate every second of every day.</p>
-                </div>
-
-                <!-- Сетка карточек систем: создаётся скриптом systems.js -->
-
-                <div class="system-grid" id="system-grid"></div>
-
-                <!-- Развёрнутая информация о выбранной системе (по умолчанию — нервная) -->
-                <div class="system-expanded" id="system-expanded" aria-live="polite">
-
-                    <!-- Иконка системы (JS подставляет нужную) -->
-                    <div class="system-expanded-icon" id="system-expanded-icon">
-                        <div class="organ-art brain" role="img"
-                             aria-label="Brain illustration"></div>
-                    </div>
-
-                    <div>
-
-                        <span class="organ-chip">Now exploring</span>
-
-                        <!-- Название, описание и органы обновляются из JS -->
-                        <h3 id="system-name">Nervous System</h3>
-
-                        <p id="system-description">
-                            The nervous system is your body's communication network.
-                            It senses changes, interprets information,
-                            and coordinates responses in fractions of a second.
-                        </p>
-
-                        <!-- Список главных органов системы -->
-                        <div class="main-organs">
-
-                            <!-- Иконка-галочка -->
-                            <span aria-hidden="true">
-                                <svg width="18" height="18" viewBox="0 0 24 24"
-                                     fill="none" stroke="currentColor" stroke-width="2"
-                                     stroke-linecap="round" stroke-linejoin="round">
-                                    <path d="m5 12 4 4L19 6"/>
-                                </svg>
-                            </span>
-
-                            <p>
-                                <b>Main parts</b>
-                                <span id="system-organs">Brain, spinal cord, and nerves</span>
-                            </p>
-
-                        </div>
-
-                    </div>
-
-                </div>
-
-            </div>
-
-        </section>
-
-        <!-- ==================== 5. DID YOU KNOW? ==================== -->
-        <!-- Четыре статичных карточки с интересными фактами (без JS) -->
+        <!-- ==================== 4. DID YOU KNOW? ==================== -->
 
         <section class="section facts-section" id="facts">
 
             <div class="container">
 
                 <div class="section-heading">
+
                     <span>Big facts, small cards</span>
+
                     <h2>Did You Know?</h2>
-                    <p>Your body is full of record-breaking surprises.</p>
+
+                    <p>
+                        Your body is full of record-breaking surprises.
+                    </p>
+
                 </div>
 
                 <div class="facts-grid">
 
-                    <!-- Факт 1: кости (иконка — SVG кости) -->
+                    <!-- Fact 1: Bones -->
                     <article class="fact-card fact-1">
 
                         <div class="fact-icon">
-                            <svg width="45" height="45" viewBox="0 0 24 24"
-                                 fill="none" stroke="currentColor" stroke-width="2"
-                                 stroke-linecap="round" stroke-linejoin="round"
+
+                            <svg width="45" height="45"
+                                 viewBox="0 0 24 24"
+                                 fill="none"
+                                 stroke="currentColor"
+                                 stroke-width="2"
+                                 stroke-linecap="round"
+                                 stroke-linejoin="round"
                                  aria-hidden="true">
+
                                 <path d="M7.3 8.7a2.4 2.4 0 1 1-3.4-3.4
                                 2.4 2.4 0 1 1 3.4-3.4c.8.8.9 2 .4 2.9
                                 l8.5 8.5c.9-.5 2.1-.4 2.9.4a2.4 2.4 0 1 1
                                 3.4 3.4 2.4 2.4 0 1 1-3.4 3.4c-.8-.8-.9-2
                                 -.4-2.9l-8.5-8.5c-.9.5-2.1.4-2.9-.4Z"/>
+
                             </svg>
+
                         </div>
 
                         <strong>206</strong>
+
                         <b>Bones</b>
+
                         <p>In the adult human body</p>
-                        <span class="fact-star" aria-hidden="true">✦</span>
+
+                        <span class="fact-star" aria-hidden="true">
+                            ✦
+                        </span>
 
                     </article>
 
-                    <!-- Факт 2: сердце -->
+                    <!-- Fact 2: Heart -->
                     <article class="fact-card fact-2">
+
                         <div class="fact-icon">
-                            <div class="organ-art heart" role="img"
-                                 aria-label="Heart illustration"></div>
+
+                            <div class="organ-art heart"
+                                 role="img"
+                                 aria-label="Heart illustration">
+                            </div>
+
                         </div>
+
                         <strong>100K</strong>
+
                         <b>Beats</b>
-                        <p>Approximately how many times your heart beats each day</p>
-                        <span class="fact-star" aria-hidden="true">✦</span>
+
+                        <p>
+                            Approximately how many times your
+                            heart beats each day
+                        </p>
+
+                        <span class="fact-star" aria-hidden="true">
+                            ✦
+                        </span>
+
                     </article>
 
-                    <!-- Факт 3: нейроны мозга -->
+                    <!-- Fact 3: Brain -->
                     <article class="fact-card fact-3">
+
                         <div class="fact-icon">
-                            <div class="organ-art brain" role="img"
-                                 aria-label="Brain illustration"></div>
+
+                            <div class="organ-art brain"
+                                 role="img"
+                                 aria-label="Brain illustration">
+                            </div>
+
                         </div>
+
                         <strong>86B</strong>
+
                         <b>Neurons</b>
-                        <p>Approximately how many neurons are in the adult human brain</p>
-                        <span class="fact-star" aria-hidden="true">✦</span>
+
+                        <p>
+                            Approximately how many neurons are
+                            in the adult human brain
+                        </p>
+
+                        <span class="fact-star" aria-hidden="true">
+                            ✦
+                        </span>
+
                     </article>
 
-                    <!-- Факт 4: кожа — самый большой орган -->
+                    <!-- Fact 4: Skin -->
                     <article class="fact-card fact-4">
 
                         <div class="fact-icon">
-                            <svg width="45" height="45" viewBox="0 0 24 24"
-                                 fill="none" stroke="currentColor" stroke-width="2"
-                                 stroke-linecap="round" stroke-linejoin="round"
+
+                            <svg width="45" height="45"
+                                 viewBox="0 0 24 24"
+                                 fill="none"
+                                 stroke="currentColor"
+                                 stroke-width="2"
+                                 stroke-linecap="round"
+                                 stroke-linejoin="round"
                                  aria-hidden="true">
+
                                 <path d="m12 3 1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3Z"/>
+
                                 <path d="m19 16 .8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8L19 16Z"/>
+
                             </svg>
+
                         </div>
 
                         <strong>#1</strong>
+
                         <b>Largest</b>
+
                         <p>Your skin is your largest organ</p>
-                        <span class="fact-star" aria-hidden="true">✦</span>
+
+                        <span class="fact-star" aria-hidden="true">
+                            ✦
+                        </span>
 
                     </article>
 
@@ -574,214 +700,257 @@ Project: Human Body Explorer -->
 
         </section>
 
-        <!-- ==================== 6. ENCYCLOPEDIA ==================== -->
-        <!-- Поиск медицинских терминов. Результаты берутся из Wikipedia (через JS) -->
+        <!-- ==================== 5. ANATOMY AI ==================== -->
 
-        <section class="section encyclopedia-section" id="encyclopedia">
+        <!-- Чат отправляет запросы через ai.js на сервер /api/ask -->
 
-            <div class="container encyclopedia-wrap">
+        <section class="section anatomy-ai-section" id="encyclopedia">
 
-                <div class="section-heading light">
-                    <span>Your anatomy library</span>
-                    <h2>Anatomy Encyclopedia</h2>
-                    <p>Search for a medical term and discover the science inside you.</p>
-                </div>
+            <div class="container">
 
-                <!-- Форма поиска. novalidate отключает встроенную проверку браузера —
-                     валидацию делает наш JS -->
-                <form class="search-box" id="search-form" novalidate>
+                <div class="section-heading">
 
-                    <!-- Скрытая подпись для скринридеров (sr-only = screen reader only) -->
-                    <label class="sr-only" for="search-input">
-                        Search anatomy encyclopedia
-                    </label>
+                    <span>Learn with artificial intelligence</span>
 
-                    <!-- Иконка лупы -->
-                    <svg width="24" height="24" viewBox="0 0 24 24"
-                         fill="none" stroke="currentColor" stroke-width="2"
-                         stroke-linecap="round" aria-hidden="true">
-                        <circle cx="11" cy="11" r="7"/>
-                        <path d="m20 20-4-4"/>
-                    </svg>
+                    <h2>Meet Your Anatomy AI</h2>
 
-                    <!-- Поле ввода: максимум 100 символов, обязательное -->
-                    <input type="search" id="search-input"
-                           placeholder="Search for a medical term..."
-                           maxlength="100"
-                           aria-describedby="search-validation"
-                           required>
-
-                    <button class="button" id="search-button" type="submit">
-                        Search →
-                    </button>
-
-                </form>
-
-                <!-- Сюда JS выводит сообщение об ошибке ввода (например, пустой запрос) -->
-                <p id="search-validation" class="search-validation" role="alert"></p>
-
-                <!-- Быстрые теги: по клику подставляют слово из data-query в поиск -->
-                <div class="popular-tags">
-                    <span>Popular:</span>
-                    <button type="button" data-query="Heart">Heart</button>
-                    <button type="button" data-query="Brain">Brain</button>
-                    <button type="button" data-query="Lungs">Lungs</button>
-                    <button type="button" data-query="Skeleton">Skeleton</button>
-                    <button type="button" data-query="Muscles">Muscles</button>
-                </div>
-
-                <!-- Статус поиска: «Загрузка...», «Ничего не найдено» и т.п. -->
-                <p id="search-status" class="search-status" role="status"
-                   aria-live="polite"></p>
-
-                <!-- Контейнер результатов. Пока поиска нет — показаны 3 карточки по умолчанию;
-                     после поиска JS заменяет их результатами из Wikipedia -->
-                <div class="search-results" id="search-results" aria-live="polite">
-
-                    <!-- Карточка по умолчанию: Сердце -->
-                    <article class="result-card">
-
-                        <div class="result-image">
-                            <div class="organ-art heart" role="img"
-                                 aria-label="Heart illustration"></div>
-                        </div>
-
-                        <div>
-                            <span>Organ</span>
-                            <h3>The Human Heart</h3>
-                            <p>Discover the four chambers, powerful valves, and electrical signals that keep blood moving.</p>
-                            <!-- target="_blank" открывает в новой вкладке;
-                                 rel="noopener noreferrer" — защита от уязвимостей -->
-                            <a class="text-link"
-                               href="https://en.wikipedia.org/wiki/Heart"
-                               target="_blank" rel="noopener noreferrer">
-                                Read more →
-                            </a>
-                        </div>
-
-                    </article>
-
-                    <!-- Карточка по умолчанию: Мозг -->
-                    <article class="result-card">
-
-                        <div class="result-image">
-                            <div class="organ-art brain" role="img"
-                                 aria-label="Brain illustration"></div>
-                        </div>
-
-                        <div>
-                            <span>Organ</span>
-                            <h3>Your Brilliant Brain</h3>
-                            <p>Explore the cerebrum, cerebellum, brain stem, and the billions of neurons working together.</p>
-                            <a class="text-link"
-                               href="https://en.wikipedia.org/wiki/Human_brain"
-                               target="_blank" rel="noopener noreferrer">
-                                Read more →
-                            </a>
-                        </div>
-
-                    </article>
-
-                    <!-- Карточка по умолчанию: Лёгкие -->
-                    <article class="result-card">
-
-                        <div class="result-image">
-                            <div class="organ-art lungs" role="img"
-                                 aria-label="Lungs illustration"></div>
-                        </div>
-
-                        <div>
-                            <span>Organ</span>
-                            <h3>How Lungs Breathe</h3>
-                            <p>Follow a breath from your nose to the microscopic air sacs where oxygen enters your blood.</p>
-                            <a class="text-link"
-                               href="https://en.wikipedia.org/wiki/Lung"
-                               target="_blank" rel="noopener noreferrer">
-                                Read more →
-                            </a>
-                        </div>
-
-                    </article>
+                    <p>
+                        Ask questions, explore your body,
+                        and learn something new.
+                    </p>
 
                 </div>
 
-                <!-- Указание источника данных (требование для API) -->
-                <p class="api-credit">
-                    Search powered by
-                    <a href="https://en.wikipedia.org/"
-                       target="_blank" rel="noopener noreferrer">Wikipedia</a>
+                <div class="ai-chat">
+
+                    <!-- Chat Header -->
+                    <div class="ai-chat-header">
+
+                        <div class="ai-avatar">✦</div>
+
+                        <div class="ai-heading">
+
+                            <h3>Anatomy AI</h3>
+
+                            <p>Your personal learning assistant</p>
+
+                        </div>
+
+                        <button type="button"
+                                id="ai-clear"
+                                class="ai-clear">
+
+                            Clear chat
+
+                        </button>
+
+                    </div>
+
+                    <!-- Chat Messages -->
+                    <div class="ai-messages"
+                         id="ai-messages"
+                         role="log"
+                         aria-live="polite">
+
+                        <div class="ai-message assistant">
+
+                            <span class="ai-message-label">
+                                Anatomy AI
+                            </span>
+
+                            <p>
+                                Hello! 👋 I'm Anatomy AI.
+                                Ask me anything about the amazing
+                                human body!
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    <!-- Suggested Questions -->
+                    <div class="ai-suggestions">
+
+                        <p>Suggested questions</p>
+
+                        <button type="button"
+                                data-ai-question="How does the heart work?">
+
+                            How does the heart work? ↗
+
+                        </button>
+
+                        <button type="button"
+                                data-ai-question="Why do we need sleep?">
+
+                            Why do we need sleep? ↗
+
+                        </button>
+
+                        <button type="button"
+                                data-ai-question="How do the lungs help us breathe?">
+
+                            How do the lungs help us breathe? ↗
+
+                        </button>
+
+                    </div>
+
+                    <!-- Loading and Error Status -->
+                    <p id="ai-status"
+                       class="ai-status"
+                       role="status">
+                    </p>
+
+                    <!-- AI Question Form -->
+                    <form class="ai-form"
+                          id="ai-form"
+                          novalidate>
+
+                        <label for="ai-input" class="sr-only">
+                            Your anatomy question
+                        </label>
+
+                        <input type="text"
+                               id="ai-input"
+                               name="question"
+                               placeholder="Ask about human anatomy..."
+                               maxlength="1000"
+                               aria-describedby="ai-status"
+                               autocomplete="off"
+                               required>
+
+                        <button type="submit"
+                                class="ai-send"
+                                id="ai-send">
+
+                            Send →
+
+                        </button>
+
+                    </form>
+
+                    <p class="ai-languages">
+
+                        English · Қазақша · Русский
+
+                    </p>
+
+                </div>
+
+                <p class="ai-credit">
+
+                    Powered by Groq AI · Educational purposes only.
+                    AI can make mistakes.
+
                 </p>
 
             </div>
 
         </section>
 
-        <!-- ==================== 7. INTERACTIVE QUIZ ==================== -->
-        <!-- Внутри quiz-card три состояния, между которыми переключается JS:
-               1) #quiz-setup  — форма настройки (имя, тема, кол-во вопросов, сложность)
-               2) #quiz-game   — сам тест
-               3) #quiz-result — итоговый результат
-             Скрытые блоки помечены атрибутом hidden -->
+        <!-- ==================== 6. INTERACTIVE QUIZ ==================== -->
+
+        <!--
+        Три состояния квиза:
+        1. quiz-setup
+        2. quiz-game
+        3. quiz-result
+        -->
 
         <section class="section quiz-section" id="quiz">
 
             <div class="container">
 
                 <div class="section-heading">
+
                     <span>Interactive anatomy quiz</span>
+
                     <h2>Ready to Test Your Knowledge?</h2>
-                    <p>Choose your challenge and see how much you know about the amazing human body.</p>
+
+                    <p>
+                        Choose your challenge and see how much
+                        you know about the amazing human body.
+                    </p>
+
                 </div>
 
                 <div class="quiz-layout" id="quiz-layout">
 
-                    <!-- Левая декоративная колонка с описанием -->
+                    <!-- Левая декоративная колонка -->
                     <aside class="quiz-intro">
 
                         <div class="quiz-art-ring">
 
                             <span class="quiz-star star-left">✦</span>
+
                             <span class="quiz-star star-right">✦</span>
+
                             <span class="quiz-question-mark">?</span>
 
                             <div class="quiz-art">
-                                <div class="organ-art brain" role="img"
-                                     aria-label="Brain illustration"></div>
+
+                                <div class="organ-art brain"
+                                     role="img"
+                                     aria-label="Brain illustration">
+                                </div>
+
                             </div>
 
                         </div>
 
                         <h3>Think, learn, and grow!</h3>
 
-                        <p>Challenge your brain with exciting questions about organs and body systems.</p>
+                        <p>
+                            Challenge your brain with exciting
+                            questions about organs and body systems.
+                        </p>
 
                         <div class="quiz-benefits">
-                            <div><span aria-hidden="true">✓</span> Different anatomy topics</div>
-                            <div><span aria-hidden="true">✓</span> Three difficulty levels</div>
-                            <div><span aria-hidden="true">✓</span> Instant results and feedback</div>
+
+                            <div>
+                                <span aria-hidden="true">✓</span>
+                                Different anatomy topics
+                            </div>
+
+                            <div>
+                                <span aria-hidden="true">✓</span>
+                                Three difficulty levels
+                            </div>
+
+                            <div>
+                                <span aria-hidden="true">✓</span>
+                                Instant results and feedback
+                            </div>
+
                         </div>
 
                     </aside>
 
-                    <!-- Правая карточка с самим квизом -->
+                    <!-- Quiz Card -->
                     <div class="quiz-card" id="quiz-card">
 
-                        <!-- ---------- СОСТОЯНИЕ 1: настройка квиза ---------- -->
+                        <!-- QUIZ SETUP -->
                         <div id="quiz-setup">
 
                             <div class="quiz-card-heading">
+
                                 <h3>Let's get started!</h3>
+
                                 <p>Customize your quiz experience.</p>
+
                             </div>
 
-                            <!-- Форма с валидацией через JS (novalidate отключает браузерную) -->
+                            <!-- Form Validation -->
                             <form id="quiz-form" novalidate>
 
-                                <!-- Поле: полное имя (2–60 символов, обязательное) -->
+                                <!-- Full Name -->
                                 <div class="form-group">
 
                                     <label for="full-name">
+
                                         Full name <span>*</span>
+
                                     </label>
 
                                     <input type="text"
@@ -794,18 +963,20 @@ Project: Human Body Explorer -->
                                            aria-describedby="name-error"
                                            required>
 
-                                    <!-- Сюда JS пишет текст ошибки -->
                                     <small class="field-error"
                                            id="name-error"
-                                           aria-live="polite"></small>
+                                           aria-live="polite">
+                                    </small>
 
                                 </div>
 
-                                <!-- Поле: выбор темы квиза -->
+                                <!-- Quiz Topic -->
                                 <div class="form-group">
 
                                     <label for="quiz-topic">
+
                                         Choose a topic <span>*</span>
+
                                     </label>
 
                                     <select id="quiz-topic"
@@ -813,28 +984,52 @@ Project: Human Body Explorer -->
                                             aria-describedby="topic-error"
                                             required>
 
-                                        <!-- Пустое значение = тема не выбрана (вызовет ошибку) -->
-                                        <option value="">Select a topic</option>
-                                        <option value="all">All Body Systems</option>
-                                        <option value="organs">Human Organs</option>
-                                        <option value="nervous">Nervous System</option>
-                                        <option value="circulatory">Circulatory System</option>
-                                        <option value="respiratory">Respiratory System</option>
-                                        <option value="digestive">Digestive System</option>
-                                        <option value="skeletal">Skeletal System</option>
-                                        <option value="muscular">Muscular System</option>
+                                        <option value="">
+                                            Select a topic
+                                        </option>
+
+                                        <option value="all">
+                                            All Body Systems
+                                        </option>
+
+                                        <option value="organs">
+                                            Human Organs
+                                        </option>
+
+                                        <option value="nervous">
+                                            Nervous System
+                                        </option>
+
+                                        <option value="circulatory">
+                                            Circulatory System
+                                        </option>
+
+                                        <option value="respiratory">
+                                            Respiratory System
+                                        </option>
+
+                                        <option value="digestive">
+                                            Digestive System
+                                        </option>
+
+                                        <option value="skeletal">
+                                            Skeletal System
+                                        </option>
+
+                                        <option value="muscular">
+                                            Muscular System
+                                        </option>
 
                                     </select>
 
                                     <small class="field-error"
                                            id="topic-error"
-                                           aria-live="polite"></small>
+                                           aria-live="polite">
+                                    </small>
 
                                 </div>
 
-                                <!-- Выбор количества вопросов (радиокнопки: 5 / 10 / 15).
-                                     По умолчанию выбрано 5 -->
-
+                                <!-- Number of Questions -->
                                 <fieldset class="choice-field count-group"
                                           id="question-count"
                                           aria-describedby="count-error">
@@ -844,35 +1039,50 @@ Project: Human Body Explorer -->
                                     <div class="question-count">
 
                                         <div>
-                                            <input type="radio" id="count-5"
-                                                   name="count" value="5"
-                                                   checked required>
+
+                                            <input type="radio"
+                                                   id="count-5"
+                                                   name="count"
+                                                   value="5"
+                                                   checked
+                                                   required>
+
                                             <label for="count-5">5</label>
+
                                         </div>
 
                                         <div>
-                                            <input type="radio" id="count-10"
-                                                   name="count" value="10">
+
+                                            <input type="radio"
+                                                   id="count-10"
+                                                   name="count"
+                                                   value="10">
+
                                             <label for="count-10">10</label>
+
                                         </div>
 
                                         <div>
-                                            <input type="radio" id="count-15"
-                                                   name="count" value="15">
+
+                                            <input type="radio"
+                                                   id="count-15"
+                                                   name="count"
+                                                   value="15">
+
                                             <label for="count-15">15</label>
+
                                         </div>
 
                                     </div>
 
                                     <small class="field-error"
                                            id="count-error"
-                                           aria-live="polite"></small>
+                                           aria-live="polite">
+                                    </small>
 
                                 </fieldset>
 
-                                <!-- Выбор сложности (Easy / Medium / Hard).
-                                     По умолчанию выбрана Easy -->
-
+                                <!-- Difficulty Level -->
                                 <fieldset class="choice-field difficulty-group"
                                           aria-describedby="difficulty-error">
 
@@ -880,130 +1090,190 @@ Project: Human Body Explorer -->
 
                                     <div class="difficulty-options">
 
+                                        <!-- Easy -->
                                         <div>
+
                                             <input type="radio"
                                                    id="easy"
                                                    name="difficulty"
                                                    value="easy"
-                                                   checked required>
-                                            <label for="easy" class="difficulty-option easy">
+                                                   checked
+                                                   required>
+
+                                            <label for="easy"
+                                                   class="difficulty-option easy">
+
                                                 <span aria-hidden="true"></span>
+
                                                 <b>Easy</b>
+
                                             </label>
+
                                         </div>
 
+                                        <!-- Medium -->
                                         <div>
+
                                             <input type="radio"
                                                    id="medium"
                                                    name="difficulty"
                                                    value="medium">
-                                            <label for="medium" class="difficulty-option medium">
+
+                                            <label for="medium"
+                                                   class="difficulty-option medium">
+
                                                 <span aria-hidden="true"></span>
+
                                                 <b>Medium</b>
+
                                             </label>
+
                                         </div>
 
+                                        <!-- Hard -->
                                         <div>
+
                                             <input type="radio"
                                                    id="hard"
                                                    name="difficulty"
                                                    value="hard">
-                                            <label for="hard" class="difficulty-option hard">
+
+                                            <label for="hard"
+                                                   class="difficulty-option hard">
+
                                                 <span aria-hidden="true"></span>
+
                                                 <b>Hard</b>
+
                                             </label>
+
                                         </div>
 
                                     </div>
 
                                     <small class="field-error"
                                            id="difficulty-error"
-                                           aria-live="polite"></small>
+                                           aria-live="polite">
+                                    </small>
 
                                 </fieldset>
 
-                                <!-- Сообщение об успешной отправке формы (заполняет JS) -->
-                                <p id="form-success" class="form-success" role="status"></p>
+                                <!-- Success Message -->
+                                <p id="form-success"
+                                   class="form-success"
+                                   role="status">
+                                </p>
 
-                                <!-- Кнопка запуска квиза -->
-                                <button type="submit" class="button quiz-start">
+                                <!-- Start Quiz -->
+                                <button type="submit"
+                                        class="button quiz-start">
+
                                     Start Quiz →
+
                                 </button>
 
                                 <p class="quiz-privacy">
+
                                     No account or email is required.
+
                                 </p>
 
                             </form>
 
                         </div>
 
-                        <!-- ---------- СОСТОЯНИЕ 2: идёт квиз (скрыт, пока не нажат Start) ---------- -->
-
+                        <!-- ACTIVE QUIZ -->
                         <div id="quiz-game" hidden>
 
-                            <!-- Имя игрока и номер текущего вопроса -->
                             <div class="quiz-game-heading">
+
                                 <span id="quiz-player"></span>
-                                <span id="quiz-counter">Question 1</span>
+
+                                <span id="quiz-counter">
+                                    Question 1
+                                </span>
+
                             </div>
 
-                            <!-- Полоса прогресса (value меняется из JS) -->
+                            <!-- Progress Bar -->
                             <progress id="quiz-progress"
                                       class="quiz-progress"
                                       value="0"
                                       max="100"
-                                      aria-label="Quiz progress"></progress>
+                                      aria-label="Quiz progress">
+                            </progress>
 
-                            <!-- Текст вопроса (подставляет JS) -->
+                            <!-- Current Question -->
                             <h3 id="quiz-question"></h3>
 
-                            <!-- Варианты ответов (кнопки создаёт JS) -->
-                            <div id="quiz-answers" class="quiz-answers"></div>
+                            <!-- Generated answer buttons -->
+                            <div id="quiz-answers"
+                                 class="quiz-answers">
+                            </div>
 
-                            <!-- Обратная связь: «Верно!» / «Неверно» -->
+                            <!-- Answer Feedback -->
                             <p id="quiz-feedback"
                                class="quiz-feedback"
-                               role="status"></p>
+                               role="status">
+                            </p>
 
-                            <!-- Кнопка отключена, пока пользователь не ответит -->
-                            <button type="button" class="button quiz-next"
-                                    id="next-question" disabled>
+                            <!-- Next Question -->
+                            <button type="button"
+                                    class="button quiz-next"
+                                    id="next-question"
+                                    disabled>
+
                                 Next Question →
+
                             </button>
 
                         </div>
 
-                        <!-- ---------- СОСТОЯНИЕ 3: результаты (скрыт до конца квиза) ---------- -->
+                        <!-- QUIZ RESULTS -->
+                        <div id="quiz-result"
+                             class="quiz-result"
+                             hidden>
 
-                        <div id="quiz-result" class="quiz-result" hidden>
+                            <div class="result-trophy"
+                                 aria-hidden="true">
 
-                            <div class="result-trophy" aria-hidden="true">🏆</div>
+                                🏆
 
-                            <span class="organ-chip">Quiz complete</span>
+                            </div>
+
+                            <span class="organ-chip">
+
+                                Quiz complete
+
+                            </span>
 
                             <h3>Quiz Completed!</h3>
 
-                            <!-- Все поля ниже заполняет JS по итогам теста -->
                             <p id="result-message"></p>
 
-                            <!-- Счёт вида «7/10» -->
-                            <div class="quiz-score" id="quiz-score">0/0</div>
+                            <div class="quiz-score"
+                                 id="quiz-score">
 
-                            <!-- Процент правильных ответов -->
+                                0/0
+
+                            </div>
+
                             <p id="score-percentage"></p>
 
-                            <!-- Итоговый отзыв в зависимости от результата -->
                             <p id="result-feedback"></p>
 
-                            <!-- Начать заново -->
-                            <button type="button" id="restart-quiz"
+                            <button type="button"
+                                    id="restart-quiz"
                                     class="button quiz-start">
+
                                 Try Again →
+
                             </button>
 
                             <a href="#anatomy" class="text-link">
+
                                 Continue Exploring →
+
                             </a>
 
                         </div>
@@ -1018,8 +1288,7 @@ Project: Human Body Explorer -->
 
     </main>
 
-    <!-- ==================== 8. FOOTER ==================== -->
-    <!-- Подвал: описание, ссылки, быстрый поиск, подписка и дисклеймер -->
+    <!-- ==================== 7. FOOTER ==================== -->
 
     <footer class="site-footer" id="footer">
 
@@ -1027,81 +1296,129 @@ Project: Human Body Explorer -->
 
             <div class="footer-grid">
 
-                <!-- Колонка 1: логотип и описание проекта -->
+                <!-- Column 1: Brand -->
                 <div class="footer-brand">
 
-                    <a href="#home" class="logo" aria-label="Human Body Explorer home">
+                    <a href="#home"
+                       class="logo"
+                       aria-label="Human Body Explorer home">
 
                         <span class="logo-mark">
+
                             <span></span>
                             <span></span>
                             <span></span>
-                            <svg viewBox="0 0 28 28" aria-hidden="true">
+
+                            <svg viewBox="0 0 28 28"
+                                 aria-hidden="true">
+
                                 <path d="M14 24s-9-5.2-9-12.1C5 7.5 10.3 6 14 10c3.7-4 9-2.5 9 1.9C23 18.8 14 24 14 24Z"/>
+
                             </svg>
+
                         </span>
 
                         <span class="logo-text">
+
                             Human Body <b>Explorer</b>
+
                         </span>
 
                     </a>
 
                     <p>
                         Explore the amazing world inside you through
-                        friendly lessons, colorful anatomy, and interactive quizzes.
+                        friendly lessons, colorful anatomy,
+                        and interactive quizzes.
                     </p>
 
                     <div class="footer-made">
-                        Made with curiosity <span aria-hidden="true">♥</span>
+
+                        Made with curiosity
+                        <span aria-hidden="true">♥</span>
+
                     </div>
 
                 </div>
 
-                <!-- Колонка 2: быстрые ссылки на разделы сайта -->
+                <!-- Column 2: Quick Links -->
                 <div class="footer-column">
 
                     <h3>Quick Links</h3>
 
                     <a href="#home">Home</a>
+
                     <a href="#anatomy">Anatomy</a>
-                    <a href="#systems">Body Systems</a>
+
+                    <a href="#facts">Did You Know?</a>
+
+                    <a href="#encyclopedia">Anatomy AI</a>
+
                     <a href="#quiz">Quiz</a>
 
                 </div>
 
-                <!-- Колонка 3: ссылки, которые запускают поиск в энциклопедии.
-                     data-term — слово, которое JS подставит в поиск -->
+                <!-- Column 3: AI Topics -->
                 <div class="footer-column">
 
                     <h3>Explore</h3>
 
-                    <a href="#encyclopedia" class="footer-search" data-term="Brain">Brain</a>
+                    <a href="#encyclopedia"
+                       class="ai-topic"
+                       data-term="Brain">
 
-                    <a href="#encyclopedia" class="footer-search" data-term="Heart">Heart</a>
+                        Brain
 
-                    <a href="#encyclopedia" class="footer-search" data-term="Lungs">Lungs</a>
+                    </a>
 
-                    <a href="#encyclopedia">Encyclopedia</a>
+                    <a href="#encyclopedia"
+                       class="ai-topic"
+                       data-term="Heart">
+
+                        Heart
+
+                    </a>
+
+                    <a href="#encyclopedia"
+                       class="ai-topic"
+                       data-term="Lungs">
+
+                        Lungs
+
+                    </a>
+
+                    <a href="#encyclopedia">
+
+                        Anatomy AI
+
+                    </a>
 
                 </div>
 
-                <!-- Колонка 4: форма подписки (демо — письма не отправляются) -->
+                <!-- Column 4: Newsletter -->
                 <div class="footer-newsletter">
 
-                    <h3>Stay Curious! <span>✦</span></h3>
+                    <h3>
 
-                    <p>Get bite-sized anatomy facts and learning updates.</p>
+                        Stay Curious! <span>✦</span>
+
+                    </h3>
+
+                    <p>
+                        Get bite-sized anatomy facts and learning updates.
+                    </p>
 
                     <form id="newsletter-form" novalidate>
 
-                        <label class="sr-only" for="newsletter-email">
+                        <label class="sr-only"
+                               for="newsletter-email">
+
                             Newsletter email
+
                         </label>
 
                         <div class="newsletter-row">
 
-                            <!-- type="email" — подсказывает формат; проверку делает JS -->
                             <input type="email"
                                    id="newsletter-email"
                                    name="newsletterEmail"
@@ -1111,57 +1428,81 @@ Project: Human Body Explorer -->
                                    aria-describedby="newsletter-error"
                                    required>
 
-                            <button type="submit" class="button newsletter-button">
+                            <button type="submit"
+                                    class="button newsletter-button">
+
                                 Subscribe
+
                             </button>
 
                         </div>
 
-                        <!-- Ошибка валидации e-mail -->
+                        <!-- Newsletter Validation -->
                         <small id="newsletter-error"
                                class="newsletter-error"
-                               aria-live="polite"></small>
+                               aria-live="polite">
+                        </small>
 
-                        <!-- Сообщение об успешной подписке -->
                         <p id="newsletter-success"
                            class="newsletter-success"
-                           role="status"></p>
+                           role="status">
+                        </p>
 
                     </form>
 
                     <p class="newsletter-note">
+
                         Demo subscription only — no emails will be sent.
+
                     </p>
 
                 </div>
 
             </div>
 
-            <!-- Дисклеймер: сайт образовательный, не заменяет врача -->
+            <!-- Educational Disclaimer -->
             <div class="footer-disclaimer">
 
-                <svg width="18" height="18" viewBox="0 0 24 24"
-                     fill="none" stroke="currentColor" stroke-width="2"
-                     stroke-linecap="round" stroke-linejoin="round"
+                <svg width="18" height="18"
+                     viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="2"
+                     stroke-linecap="round"
+                     stroke-linejoin="round"
                      aria-hidden="true">
+
                     <path d="M4 5.5A3.5 3.5 0 0 1 7.5 2H11v17H7.5A3.5 3.5 0 0 0 4 22V5.5Z"/>
+
                     <path d="M20 5.5A3.5 3.5 0 0 0 16.5 2H13v17h3.5A3.5 3.5 0 0 1 20 22V5.5Z"/>
+
                 </svg>
 
                 <p>
+
                     <b>Educational purposes only.</b>
-                    Human Body Explorer provides general learning information
-                    and is not a substitute for professional medical advice.
+
+                    Human Body Explorer provides general learning
+                    information and is not a substitute for
+                    professional medical advice.
+
                 </p>
 
             </div>
 
-            <!-- Нижняя строка: копирайт и кнопка «наверх» -->
+            <!-- Footer Bottom -->
             <div class="footer-bottom">
 
-                <p>© 2026 Human Body Explorer. PED 379 Web Programming Project.</p>
+                <p>
+                    © 2026 Human Body Explorer.
+                    PED 379 Web Programming Project.
+                </p>
 
-                <a href="#home" class="back-to-top">Back to top ↑</a>
+                <a href="#home" class="back-to-top">
+
+                    Back to top ↑
+
+                </a>
 
             </div>
 
@@ -1171,9 +1512,12 @@ Project: Human Body Explorer -->
 
 </div>
 
-<!-- Подключение главного JS-файла как ES-модуля (type="module").
-     app.js импортирует остальные скрипты (anatomy.js, systems.js и др.)
-     и управляет всей интерактивностью: меню, анатомия, системы, поиск, квиз, подписка -->
+<!--
+Главный JavaScript-файл.
+Управляет мобильным меню, анатомией,
+AI-чатом, квизом и подпиской.
+-->
+
 <script type="module" src="./app.js"></script>
 
 </body>

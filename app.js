@@ -16,9 +16,7 @@ Project: Human Body Explorer
 
 import { initAnatomy } from "./js/anatomy.js";
 
-import { initSystems } from "./js/systems.js";
-
-import { initEncyclopedia } from "./js/api.js";
+import { initAI } from "./js/ai.js";
 
 import { initValidation } from "./js/validation.js";
 
@@ -35,9 +33,7 @@ import {
 
 initAnatomy();
 
-initSystems();
-
-initEncyclopedia();
+initAI();
 
 initQuiz();
 
