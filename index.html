@@ -5,1520 +5,615 @@ Student Names and IDs:
 Kyrgyzbay Zarina — 240116052
 Batyrkhanuly Bekzhan — 240116071
 Baysalbayev Nurtolgan — 240116057
-
 Course: PED 379 — Web Programming
 Section: 05
 Assignment: Midterm 2 Project
 Project: Human Body Explorer
 -->
-
-<!--
-СТРУКТУРА СТРАНИЦЫ:
-1. Navigation
-2. Home
-3. Interactive Anatomy
-4. Did You Know?
-5. Anatomy AI
-6. Interactive Quiz
-7. Footer
-
-Вся логика подключается через app.js.
--->
-
+<!-- Бір беттік сайт: Home, Anatomy, Facts, AI, Quiz, Footer -->
 <html lang="en">
 <head>
-    <!-- Кодировка страницы -->
+    <!-- UTF-8: әртүрлі тілдегі таңбаларды көрсету -->
     <meta charset="UTF-8">
-
-    <!-- Адаптивность -->
+    <!-- Экран өлшеміне бейімдеу -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
+    <!-- Іздеу жүйелеріне арналған сипаттама -->
     <meta name="description" content="Explore human anatomy, learn with Anatomy AI and take interactive quizzes.">
-
     <title>Human Body Explorer</title>
-
+    <!-- Браузер қойындысының иконкасы -->
     <link rel="icon" type="image/png" href="./assets/images/favicon.png">
-
-    <!-- Подключение внешних стилей -->
+    <!-- CSS файлын қосу -->
     <link rel="stylesheet" href="styles.css">
 </head>
-
 <body>
-
 <div class="site-shell">
-
     <!-- ==================== 1. NAVIGATION ==================== -->
-
     <header class="nav-wrap">
-
         <nav class="nav container" aria-label="Main navigation">
-
-            <!-- Логотип -->
+            <!-- Логотип: Home бөліміне апарады -->
             <a href="#home" class="logo" aria-label="Human Body Explorer home">
-
                 <span class="logo-mark">
-
                     <span></span>
                     <span></span>
                     <span></span>
-
                     <svg viewBox="0 0 28 28" aria-hidden="true">
                         <path d="M14 24s-9-5.2-9-12.1C5 7.5 10.3 6 14 10c3.7-4 9-2.5 9 1.9C23 18.8 14 24 14 24Z"/>
                     </svg>
-
                 </span>
-
                 <span class="logo-text">
                     Human Body <b>Explorer</b>
                 </span>
-
             </a>
-
-            <!-- Ссылки меню -->
+            <!-- Бөлімдерге өтетін сілтемелер -->
             <div class="nav-links" id="nav-links">
-
                 <a href="#home">Home</a>
                 <a href="#anatomy">Anatomy</a>
                 <a href="#encyclopedia">Anatomy AI</a>
                 <a href="#quiz">Quiz</a>
-
                 <a class="button button-small nav-cta" href="#anatomy">
-
                     Start Learning
-
-                    <svg width="17" height="17"
-                         viewBox="0 0 24 24"
-                         fill="none"
-                         stroke="currentColor"
-                         stroke-width="2"
-                         stroke-linecap="round"
-                         stroke-linejoin="round"
-                         aria-hidden="true">
-
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                         <path d="M5 12h14M14 7l5 5-5 5"/>
-
                     </svg>
-
                 </a>
-
             </div>
-
-            <!-- Мобильное меню -->
-            <button class="menu-button"
-                    id="menu-button"
-                    type="button"
-                    aria-expanded="false"
-                    aria-controls="nav-links"
-                    aria-label="Toggle navigation">
-
+            <!-- Телефон мәзірін ашу және жабу -->
+            <button class="menu-button" id="menu-button" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Toggle navigation">
                 <span></span>
                 <span></span>
                 <span></span>
-
             </button>
-
         </nav>
-
     </header>
-
     <main>
-
         <!-- ==================== 2. HOME ==================== -->
-
         <section class="hero" id="home">
-
-            <!-- Декоративные элементы -->
+            <!-- Фонның сәндік элементтері -->
             <div class="hero-blob blob-one"></div>
             <div class="hero-blob blob-two"></div>
-
             <div class="container hero-grid">
-
-                <!-- Левая колонка: текст и кнопки -->
+                <!-- Басты мәтін мен батырмалар -->
                 <div class="hero-copy">
-
+                    <!-- Тақырып үстіндегі шағын белгі -->
                     <div class="eyebrow">
-
-                        <svg width="18" height="18"
-                             viewBox="0 0 24 24"
-                             fill="none"
-                             stroke="currentColor"
-                             stroke-width="2"
-                             stroke-linecap="round"
-                             stroke-linejoin="round"
-                             aria-hidden="true">
-
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                             <path d="m12 3 1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3Z"/>
-
                             <path d="m19 16 .8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8L19 16Z"/>
-
                         </svg>
-
                         Your Interactive Anatomy Journey
-
                     </div>
-
-                    <!-- Главный заголовок -->
+                    <!-- Басты тақырып -->
                     <h1>
                         Explore the Secrets of the
                         <span>Human Body</span>
                     </h1>
-
-                    <p>
-                        Discover how your body works, explore vital organs,
-                        and test your knowledge through interactive learning.
-                    </p>
-
-                    <!-- Основные кнопки -->
+                    <p>Discover how your body works, explore vital organs, and test your knowledge through interactive learning.</p>
+                    <!-- Анатомия мен Quiz-ге өту -->
                     <div class="hero-actions">
-
                         <a href="#anatomy" class="button">
-
                             Start Exploring
-
-                            <svg width="19" height="19"
-                                 viewBox="0 0 24 24"
-                                 fill="none"
-                                 stroke="currentColor"
-                                 stroke-width="2"
-                                 stroke-linecap="round"
-                                 stroke-linejoin="round"
-                                 aria-hidden="true">
-
+                            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                 <path d="M5 12h14M14 7l5 5-5 5"/>
-
                             </svg>
-
                         </a>
-
                         <a href="#quiz" class="button button-secondary">
-
-                            <svg width="19" height="19"
-                                 viewBox="0 0 24 24"
-                                 fill="none"
-                                 stroke="currentColor"
-                                 stroke-width="2"
-                                 stroke-linecap="round"
-                                 stroke-linejoin="round"
-                                 aria-hidden="true">
-
+                            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                 <path d="M7 3h10a2 2 0 0 1 2 2v16H5V5a2 2 0 0 1 2-2Z"/>
                                 <path d="M9 8h6M9 12h4M9 16h6"/>
-
                             </svg>
-
                             Take a Quiz
-
                         </a>
-
                     </div>
-
-                    <!-- Блок с аватарами -->
+                    <!-- Аватарлар мен ұран -->
                     <div class="student-note">
-
                         <div class="avatar-stack">
-
                             <span>A</span>
                             <span>M</span>
                             <span>J</span>
-
                         </div>
-
                         <p>
                             <strong>Learn with curiosity</strong><br>
                             Discover the wonders inside you
                         </p>
-
                     </div>
-
                 </div>
-
-                <!-- Правая колонка: иллюстрация человека -->
+                <!-- Адам суреті мен анимациялар -->
                 <div class="hero-visual">
-
                     <div class="orbit orbit-one"></div>
                     <div class="orbit orbit-two"></div>
                     <div class="character-halo"></div>
-
-                    <img src="assets/images/anatomy-character.png"
-                         alt="Illustrated human body showing internal organs"
-                         class="character">
-
-                    <!-- Floating Brain Card -->
+                    <img src="assets/images/anatomy-character.png" alt="Illustrated human body showing internal organs" class="character">
+                    <!-- Ми туралы қалқымалы карточка -->
                     <div class="float-card float-brain">
-
-                        <div class="organ-art brain"
-                             role="img"
-                             aria-label="Brain illustration">
-                        </div>
-
+                        <div class="organ-art brain" role="img" aria-label="Brain illustration"></div>
                         <span>
                             <b>Brain</b>
                             <small>Control center</small>
                         </span>
-
                     </div>
-
-                    <!-- Floating Heart Card -->
+                    <!-- Жүрек туралы қалқымалы карточка -->
                     <div class="float-card float-heart">
-
-                        <div class="organ-art heart"
-                             role="img"
-                             aria-label="Heart illustration">
-                        </div>
-
+                        <div class="organ-art heart" role="img" aria-label="Heart illustration"></div>
                         <span>
                             <b>Heart</b>
                             <small>100k beats/day</small>
                         </span>
-
                     </div>
-
-                    <!-- Floating Lungs Card -->
+                    <!-- Өкпе туралы қалқымалы карточка -->
                     <div class="float-card float-lungs">
-
-                        <div class="organ-art lungs"
-                             role="img"
-                             aria-label="Lungs illustration">
-                        </div>
-
+                        <div class="organ-art lungs" role="img" aria-label="Lungs illustration"></div>
                         <span>
                             <b>Lungs</b>
                             <small>Keep you breathing</small>
                         </span>
-
                     </div>
-
-                    <!-- Декоративные искорки -->
+                    <!-- Сәндік жұлдыздар мен нүктелер -->
                     <span class="sparkle s1">✦</span>
                     <span class="sparkle s2">✦</span>
                     <span class="dot-grid"></span>
-
                 </div>
-
             </div>
-
-            <!-- Нижний ряд карточек -->
+            <!-- Сайт мүмкіндіктерінің карточкалары -->
             <div class="container feature-row">
-
                 <article class="feature-card feature-pink">
-
-                    <div class="organ-art heart"
-                         role="img"
-                         aria-label="Heart illustration">
-                    </div>
-
+                    <div class="organ-art heart" role="img" aria-label="Heart illustration"></div>
                     <div>
-
                         <b>6</b>
                         <h3>Explore Organs</h3>
                         <p>Meet the amazing parts inside you</p>
-
                     </div>
-
                 </article>
-
                 <article class="feature-card feature-purple">
-
-                    <div class="organ-art brain"
-                         role="img"
-                         aria-label="Brain illustration">
-                    </div>
-
+                    <div class="organ-art brain" role="img" aria-label="Brain illustration"></div>
                     <div>
-
                         <b>Discover</b>
                         <h3>Anatomy AI</h3>
                         <p>Ask questions about the human body</p>
-
                     </div>
-
                 </article>
-
                 <article class="feature-card feature-blue">
-
-                    <div class="organ-art lungs"
-                         role="img"
-                         aria-label="Lungs illustration">
-                    </div>
-
+                    <div class="organ-art lungs" role="img" aria-label="Lungs illustration"></div>
                     <div>
-
                         <b>315</b>
                         <h3>Quiz Questions</h3>
                         <p>Challenge what you have learned</p>
-
                     </div>
-
                 </article>
-
             </div>
-
         </section>
-
         <!-- ==================== 3. INTERACTIVE ANATOMY ==================== -->
-
         <section class="section anatomy-section" id="anatomy">
-
             <div class="container">
-
                 <div class="section-heading">
-
                     <span>Interactive anatomy</span>
-
                     <h2>Explore Your Body</h2>
-
-                    <p>
-                        Select an organ and discover
-                        what makes it extraordinary.
-                    </p>
-
+                    <p>Select an organ and discover what makes it extraordinary.</p>
                 </div>
-
                 <div class="anatomy-explorer">
-
-                    <!-- Левая панель: тело и hotspots -->
+                    <!-- Адам суреті және орган таңдау нүктелері -->
                     <div class="body-panel">
-
                         <div class="mini-label">
-
                             <span class="pulse-dot"></span>
-
                             Click a hotspot
-
                         </div>
-
-                        <img src="assets/images/anatomy-character.png"
-                             alt="Full body anatomy explorer with visible organs">
-
-                        <!-- Brain Hotspot -->
-                        <button class="hotspot hotspot-brain"
-                                type="button"
-                                data-organ="brain"
-                                aria-label="Select Brain"
-                                aria-pressed="false">
-
+                        <img src="assets/images/anatomy-character.png" alt="Full body anatomy explorer with visible organs">
+                        <!-- Миды таңдау -->
+                        <button class="hotspot hotspot-brain" type="button" data-organ="brain" aria-label="Select Brain" aria-pressed="false">
                             <span></span>
-
                         </button>
-
-                        <!-- Lungs Hotspot -->
-                        <button class="hotspot hotspot-lungs"
-                                type="button"
-                                data-organ="lungs"
-                                aria-label="Select Lungs"
-                                aria-pressed="false">
-
+                        <!-- Өкпені таңдау -->
+                        <button class="hotspot hotspot-lungs" type="button" data-organ="lungs" aria-label="Select Lungs" aria-pressed="false">
                             <span></span>
-
                         </button>
-
-                        <!-- Heart selected by default -->
-                        <button class="hotspot hotspot-heart selected"
-                                type="button"
-                                data-organ="heart"
-                                aria-label="Select Heart"
-                                aria-pressed="true">
-
+                        <!-- Жүрек бастапқыда таңдалған -->
+                        <button class="hotspot hotspot-heart selected" type="button" data-organ="heart" aria-label="Select Heart" aria-pressed="true">
                             <span></span>
                             <b>Heart</b>
-
                         </button>
-
-                        <!-- Liver Hotspot -->
-                        <button class="hotspot hotspot-liver"
-                                type="button"
-                                data-organ="liver"
-                                aria-label="Select Liver"
-                                aria-pressed="false">
-
+                        <!-- Бауырды таңдау -->
+                        <button class="hotspot hotspot-liver" type="button" data-organ="liver" aria-label="Select Liver" aria-pressed="false">
                             <span></span>
-
                         </button>
-
-                        <!-- Stomach Hotspot -->
-                        <button class="hotspot hotspot-stomach"
-                                type="button"
-                                data-organ="stomach"
-                                aria-label="Select Stomach"
-                                aria-pressed="false">
-
+                        <!-- Асқазанды таңдау -->
+                        <button class="hotspot hotspot-stomach" type="button" data-organ="stomach" aria-label="Select Stomach" aria-pressed="false">
                             <span></span>
-
                         </button>
-
-                        <!-- Kidneys Hotspot -->
-                        <button class="hotspot hotspot-kidneys"
-                                type="button"
-                                data-organ="kidneys"
-                                aria-label="Select Kidneys"
-                                aria-pressed="false">
-
+                        <!-- Бүйректі таңдау -->
+                        <button class="hotspot hotspot-kidneys" type="button" data-organ="kidneys" aria-label="Select Kidneys" aria-pressed="false">
                             <span></span>
-
                         </button>
-
                     </div>
-
-                    <!-- Правая панель: информация об органе -->
-                    <div class="organ-detail"
-                         id="organ-detail"
-                         aria-live="polite">
-
+                    <!-- Таңдалған орган туралы ақпарат -->
+                    <div class="organ-detail" id="organ-detail" aria-live="polite">
+                        <!-- Орган суреті мен таңдалған күйі -->
                         <div class="organ-detail-top">
-
-                            <div class="organ-art heart"
-                                 id="organ-image"
-                                 role="img"
-                                 aria-label="Heart illustration">
-                            </div>
-
-                            <span class="organ-chip">
-                                Selected organ
-                            </span>
-
+                            <div class="organ-art heart" id="organ-image" role="img" aria-label="Heart illustration"></div>
+                            <span class="organ-chip">Selected organ</span>
                         </div>
-
                         <div class="detail-content">
-
-                            <p class="detail-overline">
-                                Meet your
-                            </p>
-
-                            <!-- Эти элементы обновляются через anatomy.js -->
+                            <p class="detail-overline">Meet your</p>
+                            <!-- anatomy.js осы деректерді жаңартады -->
                             <h3 id="organ-name">Heart</h3>
-
-                            <h4 id="organ-subtitle">
-                                A powerful living pump
-                            </h4>
-
-                            <p id="organ-description">
-                                This muscular organ pumps oxygen-rich blood
-                                through a network of vessels to every part
-                                of your body.
-                            </p>
-
-                            <!-- Amazing fact -->
+                            <h4 id="organ-subtitle">A powerful living pump</h4>
+                            <p id="organ-description">This muscular organ pumps oxygen-rich blood through a network of vessels to every part of your body.</p>
+                            <!-- Орган туралы қызықты факт -->
                             <div class="fact-callout">
-
                                 <span aria-hidden="true">
-
-                                    <svg width="21" height="21"
-                                         viewBox="0 0 24 24"
-                                         fill="none"
-                                         stroke="currentColor"
-                                         stroke-width="2"
-                                         stroke-linecap="round"
-                                         stroke-linejoin="round">
-
+                                    <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                         <path d="m12 3 1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3Z"/>
-
                                     </svg>
-
                                 </span>
-
                                 <p>
-
                                     <b>Amazing fact</b>
-
-                                    <span id="organ-fact">
-                                        It beats around 100,000 times every day.
-                                    </span>
-
+                                    <span id="organ-fact">It beats around 100,000 times every day.</span>
                                 </p>
-
                             </div>
-
-                            <!-- Link to Anatomy AI -->
-                            <a class="text-link"
-                               id="organ-learn-more"
-                               href="#encyclopedia">
-
-                                Learn more about the heart →
-
-                            </a>
-
+                            <!-- AI бөліміне өтіп, сұрақ дайындау -->
+                            <a class="text-link" id="organ-learn-more" href="#encyclopedia">Learn more about the heart →</a>
                         </div>
-
                     </div>
-
                 </div>
-
-                <!-- Generated by anatomy.js -->
+                <!-- Карточкаларды anatomy.js жасайды -->
                 <div class="organ-grid" id="organ-grid"></div>
-
             </div>
-
         </section>
-
         <!-- ==================== 4. DID YOU KNOW? ==================== -->
-
         <section class="section facts-section" id="facts">
-
             <div class="container">
-
                 <div class="section-heading">
-
                     <span>Big facts, small cards</span>
-
                     <h2>Did You Know?</h2>
-
-                    <p>
-                        Your body is full of record-breaking surprises.
-                    </p>
-
+                    <p>Your body is full of record-breaking surprises.</p>
                 </div>
-
                 <div class="facts-grid">
-
-                    <!-- Fact 1: Bones -->
+                    <!-- Сүйек саны -->
                     <article class="fact-card fact-1">
-
                         <div class="fact-icon">
-
-                            <svg width="45" height="45"
-                                 viewBox="0 0 24 24"
-                                 fill="none"
-                                 stroke="currentColor"
-                                 stroke-width="2"
-                                 stroke-linecap="round"
-                                 stroke-linejoin="round"
-                                 aria-hidden="true">
-
-                                <path d="M7.3 8.7a2.4 2.4 0 1 1-3.4-3.4
-                                2.4 2.4 0 1 1 3.4-3.4c.8.8.9 2 .4 2.9
-                                l8.5 8.5c.9-.5 2.1-.4 2.9.4a2.4 2.4 0 1 1
-                                3.4 3.4 2.4 2.4 0 1 1-3.4 3.4c-.8-.8-.9-2
-                                -.4-2.9l-8.5-8.5c-.9.5-2.1.4-2.9-.4Z"/>
-
+                            <svg width="45" height="45" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M7.3 8.7a2.4 2.4 0 1 1-3.4-3.4 2.4 2.4 0 1 1 3.4-3.4c.8.8.9 2 .4 2.9 l8.5 8.5c.9-.5 2.1-.4 2.9.4a2.4 2.4 0 1 1 3.4 3.4 2.4 2.4 0 1 1-3.4 3.4c-.8-.8-.9-2 -.4-2.9l-8.5-8.5c-.9.5-2.1.4-2.9-.4Z"/>
                             </svg>
-
                         </div>
-
                         <strong>206</strong>
-
                         <b>Bones</b>
-
                         <p>In the adult human body</p>
-
-                        <span class="fact-star" aria-hidden="true">
-                            ✦
-                        </span>
-
+                        <span class="fact-star" aria-hidden="true">✦</span>
                     </article>
-
-                    <!-- Fact 2: Heart -->
+                    <!-- Жүрек соғысы -->
                     <article class="fact-card fact-2">
-
                         <div class="fact-icon">
-
-                            <div class="organ-art heart"
-                                 role="img"
-                                 aria-label="Heart illustration">
-                            </div>
-
+                            <div class="organ-art heart" role="img" aria-label="Heart illustration"></div>
                         </div>
-
                         <strong>100K</strong>
-
                         <b>Beats</b>
-
-                        <p>
-                            Approximately how many times your
-                            heart beats each day
-                        </p>
-
-                        <span class="fact-star" aria-hidden="true">
-                            ✦
-                        </span>
-
+                        <p>Approximately how many times your heart beats each day</p>
+                        <span class="fact-star" aria-hidden="true">✦</span>
                     </article>
-
-                    <!-- Fact 3: Brain -->
+                    <!-- Мидағы нейрондар саны -->
                     <article class="fact-card fact-3">
-
                         <div class="fact-icon">
-
-                            <div class="organ-art brain"
-                                 role="img"
-                                 aria-label="Brain illustration">
-                            </div>
-
+                            <div class="organ-art brain" role="img" aria-label="Brain illustration"></div>
                         </div>
-
                         <strong>86B</strong>
-
                         <b>Neurons</b>
-
-                        <p>
-                            Approximately how many neurons are
-                            in the adult human brain
-                        </p>
-
-                        <span class="fact-star" aria-hidden="true">
-                            ✦
-                        </span>
-
+                        <p>Approximately how many neurons are in the adult human brain</p>
+                        <span class="fact-star" aria-hidden="true">✦</span>
                     </article>
-
-                    <!-- Fact 4: Skin -->
+                    <!-- Ең үлкен орган -->
                     <article class="fact-card fact-4">
-
                         <div class="fact-icon">
-
-                            <svg width="45" height="45"
-                                 viewBox="0 0 24 24"
-                                 fill="none"
-                                 stroke="currentColor"
-                                 stroke-width="2"
-                                 stroke-linecap="round"
-                                 stroke-linejoin="round"
-                                 aria-hidden="true">
-
+                            <svg width="45" height="45" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                 <path d="m12 3 1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3Z"/>
-
                                 <path d="m19 16 .8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8L19 16Z"/>
-
                             </svg>
-
                         </div>
-
                         <strong>#1</strong>
-
                         <b>Largest</b>
-
                         <p>Your skin is your largest organ</p>
-
-                        <span class="fact-star" aria-hidden="true">
-                            ✦
-                        </span>
-
+                        <span class="fact-star" aria-hidden="true">✦</span>
                     </article>
-
                 </div>
-
             </div>
-
         </section>
-
         <!-- ==================== 5. ANATOMY AI ==================== -->
-
-        <!-- Чат отправляет запросы через ai.js на сервер /api/ask -->
-
+        <!-- ai.js сұрақты /api/ask серверіне жібереді -->
         <section class="section anatomy-ai-section" id="encyclopedia">
-
             <div class="container">
-
                 <div class="section-heading">
-
                     <span>Learn with artificial intelligence</span>
-
                     <h2>Meet Your Anatomy AI</h2>
-
-                    <p>
-                        Ask questions, explore your body,
-                        and learn something new.
-                    </p>
-
+                    <p>Ask questions, explore your body, and learn something new.</p>
                 </div>
-
                 <div class="ai-chat">
-
-                    <!-- Chat Header -->
+                    <!-- Чат тақырыбы және тазарту батырмасы -->
                     <div class="ai-chat-header">
-
                         <div class="ai-avatar">✦</div>
-
                         <div class="ai-heading">
-
                             <h3>Anatomy AI</h3>
-
                             <p>Your personal learning assistant</p>
-
                         </div>
-
-                        <button type="button"
-                                id="ai-clear"
-                                class="ai-clear">
-
-                            Clear chat
-
-                        </button>
-
+                        <button type="button" id="ai-clear" class="ai-clear">Clear chat</button>
                     </div>
-
-                    <!-- Chat Messages -->
-                    <div class="ai-messages"
-                         id="ai-messages"
-                         role="log"
-                         aria-live="polite">
-
+                    <!-- AI мен қолданушы хабарламалары -->
+                    <div class="ai-messages" id="ai-messages" role="log" aria-live="polite">
                         <div class="ai-message assistant">
-
-                            <span class="ai-message-label">
-                                Anatomy AI
-                            </span>
-
-                            <p>
-                                Hello! 👋 I'm Anatomy AI.
-                                Ask me anything about the amazing
-                                human body!
-                            </p>
-
+                            <span class="ai-message-label">Anatomy AI</span>
+                            <p>Hello! 👋 I'm Anatomy AI. Ask me anything about the amazing human body!</p>
                         </div>
-
                     </div>
-
-                    <!-- Suggested Questions -->
+                    <!-- Дайын сұрақтар -->
                     <div class="ai-suggestions">
-
                         <p>Suggested questions</p>
-
-                        <button type="button"
-                                data-ai-question="How does the heart work?">
-
-                            How does the heart work? ↗
-
-                        </button>
-
-                        <button type="button"
-                                data-ai-question="Why do we need sleep?">
-
-                            Why do we need sleep? ↗
-
-                        </button>
-
-                        <button type="button"
-                                data-ai-question="How do the lungs help us breathe?">
-
-                            How do the lungs help us breathe? ↗
-
-                        </button>
-
+                        <button type="button" data-ai-question="How does the heart work?">How does the heart work? ↗</button>
+                        <button type="button" data-ai-question="Why do we need sleep?">Why do we need sleep? ↗</button>
+                        <button type="button" data-ai-question="How do the lungs help us breathe?">How do the lungs help us breathe? ↗</button>
                     </div>
-
-                    <!-- Loading and Error Status -->
-                    <p id="ai-status"
-                       class="ai-status"
-                       role="status">
-                    </p>
-
-                    <!-- AI Question Form -->
-                    <form class="ai-form"
-                          id="ai-form"
-                          novalidate>
-
-                        <label for="ai-input" class="sr-only">
-                            Your anatomy question
-                        </label>
-
-                        <input type="text"
-                               id="ai-input"
-                               name="question"
-                               placeholder="Ask about human anatomy..."
-                               maxlength="1000"
-                               aria-describedby="ai-status"
-                               autocomplete="off"
-                               required>
-
-                        <button type="submit"
-                                class="ai-send"
-                                id="ai-send">
-
-                            Send →
-
-                        </button>
-
+                    <!-- Жүктелу және қате хабарламалары -->
+                    <p id="ai-status" class="ai-status" role="status"></p>
+                    <!-- AI сұрағын енгізу формасы -->
+                    <form class="ai-form" id="ai-form" novalidate>
+                        <label for="ai-input" class="sr-only">Your anatomy question</label>
+                        <input type="text" id="ai-input" name="question" placeholder="Ask about human anatomy..." maxlength="1000" aria-describedby="ai-status" autocomplete="off" required>
+                        <button type="submit" class="ai-send" id="ai-send">Send →</button>
                     </form>
-
-                    <p class="ai-languages">
-
-                        English · Қазақша · Русский
-
-                    </p>
-
+                    <!-- AI қолдайтын тілдер -->
+                    <p class="ai-languages">English · Қазақша · Русский</p>
                 </div>
-
-                <p class="ai-credit">
-
-                    Powered by Groq AI · Educational purposes only.
-                    AI can make mistakes.
-
-                </p>
-
+                <!-- API провайдері және ескерту -->
+                <p class="ai-credit">Powered by Groq AI · Educational purposes only. AI can make mistakes.</p>
             </div>
-
         </section>
-
         <!-- ==================== 6. INTERACTIVE QUIZ ==================== -->
-
-        <!--
-        Три состояния квиза:
-        1. quiz-setup
-        2. quiz-game
-        3. quiz-result
-        -->
-
+        <!-- Quiz үш күйден тұрады: баптау, сұрақтар, нәтиже -->
         <section class="section quiz-section" id="quiz">
-
             <div class="container">
-
                 <div class="section-heading">
-
                     <span>Interactive anatomy quiz</span>
-
                     <h2>Ready to Test Your Knowledge?</h2>
-
-                    <p>
-                        Choose your challenge and see how much
-                        you know about the amazing human body.
-                    </p>
-
+                    <p>Choose your challenge and see how much you know about the amazing human body.</p>
                 </div>
-
                 <div class="quiz-layout" id="quiz-layout">
-
-                    <!-- Левая декоративная колонка -->
+                    <!-- Quiz таныстыру панелі -->
                     <aside class="quiz-intro">
-
                         <div class="quiz-art-ring">
-
                             <span class="quiz-star star-left">✦</span>
-
                             <span class="quiz-star star-right">✦</span>
-
                             <span class="quiz-question-mark">?</span>
-
                             <div class="quiz-art">
-
-                                <div class="organ-art brain"
-                                     role="img"
-                                     aria-label="Brain illustration">
-                                </div>
-
+                                <div class="organ-art brain" role="img" aria-label="Brain illustration"></div>
                             </div>
-
                         </div>
-
                         <h3>Think, learn, and grow!</h3>
-
-                        <p>
-                            Challenge your brain with exciting
-                            questions about organs and body systems.
-                        </p>
-
+                        <p>Challenge your brain with exciting questions about organs and body systems.</p>
                         <div class="quiz-benefits">
-
                             <div>
                                 <span aria-hidden="true">✓</span>
                                 Different anatomy topics
                             </div>
-
                             <div>
                                 <span aria-hidden="true">✓</span>
                                 Three difficulty levels
                             </div>
-
                             <div>
                                 <span aria-hidden="true">✓</span>
                                 Instant results and feedback
                             </div>
-
                         </div>
-
                     </aside>
-
-                    <!-- Quiz Card -->
+                    <!-- Quiz-дің негізгі панелі -->
                     <div class="quiz-card" id="quiz-card">
-
-                        <!-- QUIZ SETUP -->
+                        <!-- 1-күй: Quiz баптау -->
                         <div id="quiz-setup">
-
                             <div class="quiz-card-heading">
-
                                 <h3>Let's get started!</h3>
-
                                 <p>Customize your quiz experience.</p>
-
                             </div>
-
-                            <!-- Form Validation -->
+                            <!-- Форманы JS арқылы тексеру -->
                             <form id="quiz-form" novalidate>
-
-                                <!-- Full Name -->
+                                <!-- Аты-жөнін енгізу -->
                                 <div class="form-group">
-
                                     <label for="full-name">
-
                                         Full name <span>*</span>
-
                                     </label>
-
-                                    <input type="text"
-                                           id="full-name"
-                                           name="fullName"
-                                           placeholder="e.g. Alex Johnson"
-                                           autocomplete="name"
-                                           minlength="2"
-                                           maxlength="60"
-                                           aria-describedby="name-error"
-                                           required>
-
-                                    <small class="field-error"
-                                           id="name-error"
-                                           aria-live="polite">
-                                    </small>
-
+                                    <input type="text" id="full-name" name="fullName" placeholder="e.g. Alex Johnson" autocomplete="name" minlength="2" maxlength="60" aria-describedby="name-error" required>
+                                    <small class="field-error" id="name-error" aria-live="polite"></small>
                                 </div>
-
-                                <!-- Quiz Topic -->
+                                <!-- Тақырыпты таңдау -->
                                 <div class="form-group">
-
                                     <label for="quiz-topic">
-
                                         Choose a topic <span>*</span>
-
                                     </label>
-
-                                    <select id="quiz-topic"
-                                            name="topic"
-                                            aria-describedby="topic-error"
-                                            required>
-
-                                        <option value="">
-                                            Select a topic
-                                        </option>
-
-                                        <option value="all">
-                                            All Body Systems
-                                        </option>
-
-                                        <option value="organs">
-                                            Human Organs
-                                        </option>
-
-                                        <option value="nervous">
-                                            Nervous System
-                                        </option>
-
-                                        <option value="circulatory">
-                                            Circulatory System
-                                        </option>
-
-                                        <option value="respiratory">
-                                            Respiratory System
-                                        </option>
-
-                                        <option value="digestive">
-                                            Digestive System
-                                        </option>
-
-                                        <option value="skeletal">
-                                            Skeletal System
-                                        </option>
-
-                                        <option value="muscular">
-                                            Muscular System
-                                        </option>
-
+                                    <select id="quiz-topic" name="topic" aria-describedby="topic-error" required>
+                                        <option value="">Select a topic</option>
+                                        <option value="all">All Body Systems</option>
+                                        <option value="organs">Human Organs</option>
+                                        <option value="nervous">Nervous System</option>
+                                        <option value="circulatory">Circulatory System</option>
+                                        <option value="respiratory">Respiratory System</option>
+                                        <option value="digestive">Digestive System</option>
+                                        <option value="skeletal">Skeletal System</option>
+                                        <option value="muscular">Muscular System</option>
                                     </select>
-
-                                    <small class="field-error"
-                                           id="topic-error"
-                                           aria-live="polite">
-                                    </small>
-
+                                    <small class="field-error" id="topic-error" aria-live="polite"></small>
                                 </div>
-
-                                <!-- Number of Questions -->
-                                <fieldset class="choice-field count-group"
-                                          id="question-count"
-                                          aria-describedby="count-error">
-
+                                <!-- Сұрақ санын таңдау -->
+                                <fieldset class="choice-field count-group" id="question-count" aria-describedby="count-error">
                                     <legend>Number of questions</legend>
-
                                     <div class="question-count">
-
                                         <div>
-
-                                            <input type="radio"
-                                                   id="count-5"
-                                                   name="count"
-                                                   value="5"
-                                                   checked
-                                                   required>
-
+                                            <input type="radio" id="count-5" name="count" value="5" checked required>
                                             <label for="count-5">5</label>
-
                                         </div>
-
                                         <div>
-
-                                            <input type="radio"
-                                                   id="count-10"
-                                                   name="count"
-                                                   value="10">
-
+                                            <input type="radio" id="count-10" name="count" value="10">
                                             <label for="count-10">10</label>
-
                                         </div>
-
                                         <div>
-
-                                            <input type="radio"
-                                                   id="count-15"
-                                                   name="count"
-                                                   value="15">
-
+                                            <input type="radio" id="count-15" name="count" value="15">
                                             <label for="count-15">15</label>
-
                                         </div>
-
                                     </div>
-
-                                    <small class="field-error"
-                                           id="count-error"
-                                           aria-live="polite">
-                                    </small>
-
+                                    <small class="field-error" id="count-error" aria-live="polite"></small>
                                 </fieldset>
-
-                                <!-- Difficulty Level -->
-                                <fieldset class="choice-field difficulty-group"
-                                          aria-describedby="difficulty-error">
-
+                                <!-- Қиындық деңгейін таңдау -->
+                                <fieldset class="choice-field difficulty-group" aria-describedby="difficulty-error">
                                     <legend>Difficulty level</legend>
-
                                     <div class="difficulty-options">
-
-                                        <!-- Easy -->
+                                        <!-- Жеңіл деңгей -->
                                         <div>
-
-                                            <input type="radio"
-                                                   id="easy"
-                                                   name="difficulty"
-                                                   value="easy"
-                                                   checked
-                                                   required>
-
-                                            <label for="easy"
-                                                   class="difficulty-option easy">
-
+                                            <input type="radio" id="easy" name="difficulty" value="easy" checked required>
+                                            <label for="easy" class="difficulty-option easy">
                                                 <span aria-hidden="true"></span>
-
                                                 <b>Easy</b>
-
                                             </label>
-
                                         </div>
-
-                                        <!-- Medium -->
+                                        <!-- Орта деңгей -->
                                         <div>
-
-                                            <input type="radio"
-                                                   id="medium"
-                                                   name="difficulty"
-                                                   value="medium">
-
-                                            <label for="medium"
-                                                   class="difficulty-option medium">
-
+                                            <input type="radio" id="medium" name="difficulty" value="medium">
+                                            <label for="medium" class="difficulty-option medium">
                                                 <span aria-hidden="true"></span>
-
                                                 <b>Medium</b>
-
                                             </label>
-
                                         </div>
-
-                                        <!-- Hard -->
+                                        <!-- Қиын деңгей -->
                                         <div>
-
-                                            <input type="radio"
-                                                   id="hard"
-                                                   name="difficulty"
-                                                   value="hard">
-
-                                            <label for="hard"
-                                                   class="difficulty-option hard">
-
+                                            <input type="radio" id="hard" name="difficulty" value="hard">
+                                            <label for="hard" class="difficulty-option hard">
                                                 <span aria-hidden="true"></span>
-
                                                 <b>Hard</b>
-
                                             </label>
-
                                         </div>
-
                                     </div>
-
-                                    <small class="field-error"
-                                           id="difficulty-error"
-                                           aria-live="polite">
-                                    </small>
-
+                                    <small class="field-error" id="difficulty-error" aria-live="polite"></small>
                                 </fieldset>
-
-                                <!-- Success Message -->
-                                <p id="form-success"
-                                   class="form-success"
-                                   role="status">
-                                </p>
-
-                                <!-- Start Quiz -->
-                                <button type="submit"
-                                        class="button quiz-start">
-
-                                    Start Quiz →
-
-                                </button>
-
-                                <p class="quiz-privacy">
-
-                                    No account or email is required.
-
-                                </p>
-
+                                <!-- Сәтті тексерілгенін хабарлау -->
+                                <p id="form-success" class="form-success" role="status"></p>
+                                <!-- Quiz-ді бастау -->
+                                <button type="submit" class="button quiz-start">Start Quiz →</button>
+                                <p class="quiz-privacy">No account or email is required.</p>
                             </form>
-
                         </div>
-
-                        <!-- ACTIVE QUIZ -->
+                        <!-- 2-күй: Quiz өту -->
                         <div id="quiz-game" hidden>
-
+                            <!-- Ойыншы аты мен сұрақ нөмірі -->
                             <div class="quiz-game-heading">
-
                                 <span id="quiz-player"></span>
-
-                                <span id="quiz-counter">
-                                    Question 1
-                                </span>
-
+                                <span id="quiz-counter">Question 1</span>
                             </div>
-
-                            <!-- Progress Bar -->
-                            <progress id="quiz-progress"
-                                      class="quiz-progress"
-                                      value="0"
-                                      max="100"
-                                      aria-label="Quiz progress">
-                            </progress>
-
-                            <!-- Current Question -->
+                            <!-- Орындалу прогресі -->
+                            <progress id="quiz-progress" class="quiz-progress" value="0" max="100" aria-label="Quiz progress"></progress>
+                            <!-- Ағымдағы сұрақ -->
                             <h3 id="quiz-question"></h3>
-
-                            <!-- Generated answer buttons -->
-                            <div id="quiz-answers"
-                                 class="quiz-answers">
-                            </div>
-
-                            <!-- Answer Feedback -->
-                            <p id="quiz-feedback"
-                               class="quiz-feedback"
-                               role="status">
-                            </p>
-
-                            <!-- Next Question -->
-                            <button type="button"
-                                    class="button quiz-next"
-                                    id="next-question"
-                                    disabled>
-
-                                Next Question →
-
-                            </button>
-
+                            <!-- Жауап нұсқаларын quiz.js жасайды -->
+                            <div id="quiz-answers" class="quiz-answers"></div>
+                            <!-- Дұрыс немесе қате жауап туралы хабарлама -->
+                            <p id="quiz-feedback" class="quiz-feedback" role="status"></p>
+                            <!-- Келесі сұраққа өту -->
+                            <button type="button" class="button quiz-next" id="next-question" disabled>Next Question →</button>
                         </div>
-
-                        <!-- QUIZ RESULTS -->
-                        <div id="quiz-result"
-                             class="quiz-result"
-                             hidden>
-
-                            <div class="result-trophy"
-                                 aria-hidden="true">
-
-                                🏆
-
-                            </div>
-
-                            <span class="organ-chip">
-
-                                Quiz complete
-
-                            </span>
-
+                        <!-- 3-күй: Quiz нәтижесі -->
+                        <div id="quiz-result" class="quiz-result" hidden>
+                            <div class="result-trophy" aria-hidden="true">🏆</div>
+                            <span class="organ-chip">Quiz complete</span>
                             <h3>Quiz Completed!</h3>
-
                             <p id="result-message"></p>
-
-                            <div class="quiz-score"
-                                 id="quiz-score">
-
-                                0/0
-
-                            </div>
-
+                            <!-- Жиналған ұпай -->
+                            <div class="quiz-score" id="quiz-score">0/0</div>
+                            <!-- Ұпайдың пайызы -->
                             <p id="score-percentage"></p>
-
                             <p id="result-feedback"></p>
-
-                            <button type="button"
-                                    id="restart-quiz"
-                                    class="button quiz-start">
-
-                                Try Again →
-
-                            </button>
-
-                            <a href="#anatomy" class="text-link">
-
-                                Continue Exploring →
-
-                            </a>
-
+                            <!-- Quiz-ді қайта бастау -->
+                            <button type="button" id="restart-quiz" class="button quiz-start">Try Again →</button>
+                            <a href="#anatomy" class="text-link">Continue Exploring →</a>
                         </div>
-
                     </div>
-
                 </div>
-
             </div>
-
         </section>
-
     </main>
-
     <!-- ==================== 7. FOOTER ==================== -->
-
     <footer class="site-footer" id="footer">
-
         <div class="container">
-
             <div class="footer-grid">
-
-                <!-- Column 1: Brand -->
+                <!-- 1-баған: логотип пен сипаттама -->
                 <div class="footer-brand">
-
-                    <a href="#home"
-                       class="logo"
-                       aria-label="Human Body Explorer home">
-
+                    <a href="#home" class="logo" aria-label="Human Body Explorer home">
                         <span class="logo-mark">
-
                             <span></span>
                             <span></span>
                             <span></span>
-
-                            <svg viewBox="0 0 28 28"
-                                 aria-hidden="true">
-
+                            <svg viewBox="0 0 28 28" aria-hidden="true">
                                 <path d="M14 24s-9-5.2-9-12.1C5 7.5 10.3 6 14 10c3.7-4 9-2.5 9 1.9C23 18.8 14 24 14 24Z"/>
-
                             </svg>
-
                         </span>
-
                         <span class="logo-text">
-
                             Human Body <b>Explorer</b>
-
                         </span>
-
                     </a>
-
-                    <p>
-                        Explore the amazing world inside you through
-                        friendly lessons, colorful anatomy,
-                        and interactive quizzes.
-                    </p>
-
+                    <p>Explore the amazing world inside you through friendly lessons, colorful anatomy, and interactive quizzes.</p>
                     <div class="footer-made">
-
                         Made with curiosity
                         <span aria-hidden="true">♥</span>
-
                     </div>
-
                 </div>
-
-                <!-- Column 2: Quick Links -->
+                <!-- 2-баған: бөлім сілтемелері -->
                 <div class="footer-column">
-
                     <h3>Quick Links</h3>
-
                     <a href="#home">Home</a>
-
                     <a href="#anatomy">Anatomy</a>
-
                     <a href="#facts">Did You Know?</a>
-
                     <a href="#encyclopedia">Anatomy AI</a>
-
                     <a href="#quiz">Quiz</a>
-
                 </div>
-
-                <!-- Column 3: AI Topics -->
+                <!-- 3-баған: AI-ға дайын тақырыптар -->
                 <div class="footer-column">
-
                     <h3>Explore</h3>
-
-                    <a href="#encyclopedia"
-                       class="ai-topic"
-                       data-term="Brain">
-
-                        Brain
-
-                    </a>
-
-                    <a href="#encyclopedia"
-                       class="ai-topic"
-                       data-term="Heart">
-
-                        Heart
-
-                    </a>
-
-                    <a href="#encyclopedia"
-                       class="ai-topic"
-                       data-term="Lungs">
-
-                        Lungs
-
-                    </a>
-
-                    <a href="#encyclopedia">
-
-                        Anatomy AI
-
-                    </a>
-
+                    <a href="#encyclopedia" class="ai-topic" data-term="Brain">Brain</a>
+                    <a href="#encyclopedia" class="ai-topic" data-term="Heart">Heart</a>
+                    <a href="#encyclopedia" class="ai-topic" data-term="Lungs">Lungs</a>
+                    <a href="#encyclopedia">Anatomy AI</a>
                 </div>
-
-                <!-- Column 4: Newsletter -->
+                <!-- 4-баған: демо жазылу формасы -->
                 <div class="footer-newsletter">
-
                     <h3>
-
                         Stay Curious! <span>✦</span>
-
                     </h3>
-
-                    <p>
-                        Get bite-sized anatomy facts and learning updates.
-                    </p>
-
+                    <p>Get bite-sized anatomy facts and learning updates.</p>
                     <form id="newsletter-form" novalidate>
-
-                        <label class="sr-only"
-                               for="newsletter-email">
-
-                            Newsletter email
-
-                        </label>
-
+                        <label class="sr-only" for="newsletter-email">Newsletter email</label>
                         <div class="newsletter-row">
-
-                            <input type="email"
-                                   id="newsletter-email"
-                                   name="newsletterEmail"
-                                   placeholder="Your email"
-                                   autocomplete="email"
-                                   maxlength="120"
-                                   aria-describedby="newsletter-error"
-                                   required>
-
-                            <button type="submit"
-                                    class="button newsletter-button">
-
-                                Subscribe
-
-                            </button>
-
+                            <input type="email" id="newsletter-email" name="newsletterEmail" placeholder="Your email" autocomplete="email" maxlength="120" aria-describedby="newsletter-error" required>
+                            <button type="submit" class="button newsletter-button">Subscribe</button>
                         </div>
-
-                        <!-- Newsletter Validation -->
-                        <small id="newsletter-error"
-                               class="newsletter-error"
-                               aria-live="polite">
-                        </small>
-
-                        <p id="newsletter-success"
-                           class="newsletter-success"
-                           role="status">
-                        </p>
-
+                        <!-- Email тексеру нәтижесі -->
+                        <small id="newsletter-error" class="newsletter-error" aria-live="polite"></small>
+                        <p id="newsletter-success" class="newsletter-success" role="status"></p>
                     </form>
-
-                    <p class="newsletter-note">
-
-                        Demo subscription only — no emails will be sent.
-
-                    </p>
-
+                    <!-- Нақты email жіберілмейтінін хабарлау -->
+                    <p class="newsletter-note">Demo subscription only — no emails will be sent.</p>
                 </div>
-
             </div>
-
-            <!-- Educational Disclaimer -->
+            <!-- Медициналық ескерту -->
             <div class="footer-disclaimer">
-
-                <svg width="18" height="18"
-                     viewBox="0 0 24 24"
-                     fill="none"
-                     stroke="currentColor"
-                     stroke-width="2"
-                     stroke-linecap="round"
-                     stroke-linejoin="round"
-                     aria-hidden="true">
-
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <path d="M4 5.5A3.5 3.5 0 0 1 7.5 2H11v17H7.5A3.5 3.5 0 0 0 4 22V5.5Z"/>
-
                     <path d="M20 5.5A3.5 3.5 0 0 0 16.5 2H13v17h3.5A3.5 3.5 0 0 1 20 22V5.5Z"/>
-
                 </svg>
-
                 <p>
-
                     <b>Educational purposes only.</b>
-
                     Human Body Explorer provides general learning
                     information and is not a substitute for
                     professional medical advice.
-
                 </p>
-
             </div>
-
-            <!-- Footer Bottom -->
+            <!-- Авторлық құқық және жоғарыға өту -->
             <div class="footer-bottom">
-
-                <p>
-                    © 2026 Human Body Explorer.
-                    PED 379 Web Programming Project.
-                </p>
-
-                <a href="#home" class="back-to-top">
-
-                    Back to top ↑
-
-                </a>
-
+                <p>© 2026 Human Body Explorer. PED 379 Web Programming Project.</p>
+                <a href="#home" class="back-to-top">Back to top ↑</a>
             </div>
-
         </div>
-
     </footer>
-
 </div>
-
-<!--
-Главный JavaScript-файл.
-Управляет мобильным меню, анатомией,
-AI-чатом, квизом и подпиской.
--->
-
+<!-- app.js барлық frontend модульдерін іске қосады -->
 <script type="module" src="./app.js"></script>
-
 </body>
 </html>
