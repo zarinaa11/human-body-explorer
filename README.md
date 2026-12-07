@@ -1,22 +1,61 @@
 
 # Human Body Explorer
+
 ## Project Overview
 
-Human Body Explorer is an interactive educational web application designed to help students explore human anatomy, understand body systems, and test their knowledge through interactive quizzes.
+Human Body Explorer is an interactive educational web application designed to help students explore human anatomy, understand how the human body works, and test their knowledge through interactive quizzes.
 
-The application combines educational content, interactive illustrations, real-time API integration, and client-side form validation.
+The application combines interactive anatomy illustrations, educational facts, an AI-powered anatomy assistant, real-time REST API integration, and client-side form validation.
 
-This project was developed for the PED 379 Web Programming Midterm 2 assignment at SDU University.
+The project was initially developed for the PED 379 Web Programming Midterm 2 assignment at SDU University and later extended with a secure backend and artificial intelligence functionality.
 
 ## Project Links
 
-- Live Website: https://zarinaa11.github.io/human-body-explorer/
+- Live Website: https://human-body-explorer.onrender.com
 - GitHub Repository: https://github.com/zarinaa11/human-body-explorer
-- Figma Design: https://www.figma.com/make/3i6fGk4LJuz9uAto3f47s2/Build-Human-Body-Explorer?t=aT7olwGeqPNpst8M-1
+- Original Figma Design: https://www.figma.com/make/3i6fGk4LJuz9uAto3f47s2/Build-Human-Body-Explorer?t=aT7olwGeqPNpst8M-1
+
+## Project Objectives
+
+The main objectives of Human Body Explorer are:
+
+- Make human anatomy easier to understand.
+- Provide an interactive educational experience.
+- Help students explore major human organs.
+- Allow users to ask anatomy-related questions using artificial intelligence.
+- Improve learning through interactive quizzes.
+- Demonstrate frontend and backend integration.
+- Implement secure REST API communication.
+- Protect private API credentials using environment variables.
+
+## Target Audience
+
+The application is designed for:
+
+- School students
+- University students
+- Teachers
+- Beginner anatomy learners
+- Anyone interested in understanding the human body
 
 ## Main Features
 
-### 1. Interactive Anatomy
+### 1. Home Section
+
+The home section introduces users to the application and its educational purpose.
+
+Features include:
+
+- Interactive anatomy-themed design
+- Animated organ illustrations
+- Floating organ information cards
+- Educational statistics
+- Navigation buttons
+- Responsive layout
+
+Users can quickly navigate to the anatomy section, AI assistant, or interactive quiz.
+
+### 2. Interactive Anatomy
 
 The application allows users to explore six major human organs:
 
@@ -36,26 +75,11 @@ Features include:
 - Interesting anatomical facts
 - Dynamic color changes
 - Active organ highlighting
-- Encyclopedia integration
+- Integration with Anatomy AI
 
-### 2. Body Systems
+When users select an organ, the application dynamically updates its description, illustration, and educational information.
 
-Users can explore six major human body systems:
-
-- Nervous System
-- Circulatory System
-- Respiratory System
-- Digestive System
-- Skeletal System
-- Muscular System
-
-Each system includes:
-
-- Interactive system cards
-- Educational illustrations
-- System descriptions
-- Main organs and components
-- Dynamic information panels
+Users can also select the Learn More link to prepare a related question for Anatomy AI.
 
 ### 3. Did You Know?
 
@@ -63,35 +87,65 @@ The application presents interesting educational facts about the human body.
 
 Examples include:
 
-- Number of bones in the adult human body
-- Approximate daily heartbeats
-- Number of neurons in the human brain
-- The largest organ of the human body
+- 206 bones in the adult human body
+- Approximately 100,000 daily heartbeats
+- Approximately 86 billion neurons in the human brain
+- Skin as the largest organ of the human body
 
-### 4. Anatomy Encyclopedia
+The facts are displayed using colorful educational cards and illustrations.
 
-The encyclopedia provides educational information using the Wikipedia API.
+### 4. Anatomy AI Assistant
 
-Features include:
+Anatomy AI is an artificial intelligence-powered educational assistant integrated into the website.
 
-- Real-time article search
-- Medical and anatomical content filtering
-- English, Kazakh, and Russian search support
-- Correction of selected common spelling mistakes
-- Popular search suggestions
-- Dynamic article cards
-- Article illustrations
-- Interactive article modal
-- Full article descriptions
-- Wikipedia source attribution
-- Retry functionality
+It allows users to ask questions about:
 
-The search interface supports four API states:
+- Human anatomy
+- Human organs
+- Body systems
+- Human physiology
+- Biological functions
+- Educational anatomy topics
 
-1. Loading state
-2. Success state
-3. Empty state
-4. Error state
+The assistant supports three languages:
+
+- English
+- Kazakh
+- Russian
+
+Main features include:
+
+- AI-powered question answering
+- Real-time API communication
+- Interactive chat interface
+- Suggested questions
+- Multilingual responses
+- Formatted educational explanations
+- Markdown-style headings
+- Bold text
+- Bullet points
+- Numbered lists
+- Chat message history within the current page
+- Clear Chat functionality
+- Loading indicators
+- Input validation
+- Error handling
+- Responsive chat design
+
+Example questions:
+
+- How does the human heart work?
+- What are the main parts of the brain?
+- How do the lungs help us breathe?
+- Why do humans need sleep?
+- Адамның жүрегі қалай жұмыс істейді?
+- Как работает пищеварительная система?
+
+The AI assistant uses the Groq API with the openai/gpt-oss-20b model.
+
+The model can be changed through an environment variable without modifying the application source code.
+
+The assistant is configured with a custom system prompt that encourages clear, structured, student-friendly educational responses.
 
 ### 5. Interactive Anatomy Quiz
 
@@ -100,7 +154,7 @@ The quiz allows users to test their knowledge of human anatomy.
 Quiz features include:
 
 - 315 question variants
-- Seven topic categories
+- Seven individual topic categories
 - Three difficulty levels
 - Selection of question count
 - Interactive answer options
@@ -140,7 +194,7 @@ All Body Systems is a combined quiz option covering the seven individual topic c
 
 The application includes custom JavaScript form validation.
 
-Quiz form validation:
+#### Quiz Form Validation
 
 - Required full name
 - Valid name format
@@ -150,18 +204,21 @@ Quiz form validation:
 - Custom error messages
 - Success feedback
 
-Search form validation:
+#### AI Question Validation
 
-- Required search input
-- Minimum input length
-- Maximum input length
+- Required question input
+- Minimum length of 2 characters
+- Maximum length of 1000 characters
+- Whitespace removal
 - Custom validation messages
+- Prevention of duplicate requests while loading
+- Dynamic input feedback
 
-Newsletter form validation:
+#### Newsletter Form Validation
 
 - Required email address
 - Valid email format
-- Error messages
+- Custom error messages
 - Success messages
 
 The newsletter is a demonstration feature.
@@ -179,10 +236,13 @@ The application supports:
 - Responsive card layouts
 - Flexible grids
 - Mobile-friendly forms
+- Responsive AI chat interface
 
 The original interface was designed using Figma.
 
-PerfectPixel was used to compare the implementation with the reference design and improve visual alignment.
+PerfectPixel was used during the original development process to compare the implementation with the reference design and improve visual alignment.
+
+The interface was subsequently extended to include the Anatomy AI section.
 
 ## Technologies Used
 
@@ -197,7 +257,7 @@ PerfectPixel was used to compare the implementation with the reference design an
 - CSS Variables
 - CSS Animations
 
-### JavaScript
+### JavaScript Concepts
 
 - JavaScript Modules
 - DOM Manipulation
@@ -211,23 +271,83 @@ PerfectPixel was used to compare the implementation with the reference design an
 - Promises
 - Fetch API
 - JSON
+- Regular Expressions
 - Try/Catch/Finally
+
+### Backend
+
+- Node.js
+- Express.js
+- REST API
+- Dotenv
+- Express Rate Limit
+- Environment Variables
+- Server-side Validation
+- HTTP Request Handling
+- JSON Responses
+
+### Artificial Intelligence
+
+- Groq API
+- GPT-OSS 20B
+- System Prompt Engineering
+- Multilingual AI Responses
+- Educational AI Assistance
 
 ### Development Tools
 
 - Visual Studio Code
 - Git
 - GitHub
-- GitHub Pages
 - Figma
 - PerfectPixel
-- Live Server
 - Chrome Developer Tools
+- Windows PowerShell
+- npm
+
+### Deployment
+
+- Render
+- GitHub Repository Integration
+- Automatic Deployment
+- HTTPS
 
 ### AI-Assisted Development
 
 - ChatGPT
 - Figma AI
+
+## Application Architecture
+
+The application uses a client-server architecture.
+
+    User
+      |
+      v
+    Frontend
+    HTML + CSS + Vanilla JavaScript
+      |
+      | POST /api/ask
+      v
+    Backend
+    Node.js + Express.js
+      |
+      | Secure API Request
+      v
+    Groq AI API
+      |
+      | JSON Response
+      v
+    Backend
+      |
+      v
+    Frontend AI Chat
+
+The frontend communicates with the backend using the Fetch API.
+
+The backend communicates with Groq using a private API key stored in environment variables.
+
+The API key is never intentionally exposed to frontend JavaScript.
 
 ## Project Structure
 
@@ -241,6 +361,7 @@ PerfectPixel was used to compare the implementation with the reference design an
     |
     |-- js/
     |   |-- anatomy.js
+    |   |-- ai.js
     |   |-- api.js
     |   |-- data.js
     |   |-- newsletter.js
@@ -251,26 +372,39 @@ PerfectPixel was used to compare the implementation with the reference design an
     |-- index.html
     |-- styles.css
     |-- app.js
+    |-- server.js
+    |-- package.json
+    |-- package-lock.json
+    |-- .env.example
+    |-- .gitignore
     |-- README.md
     |-- AGENTS.md
-    |-- .gitignore
+    |
+    |-- .env (local private file)
+    |-- node_modules/ (local dependencies)
+
+The .env file and node_modules directory are excluded from Git version control.
+
+The original api.js and systems.js files may remain in the repository as legacy modules from earlier project versions.
+
+They are no longer initialized by the current application.
 
 ## File Responsibilities
 
 ### index.html
 
-Contains the semantic structure of the application.
+Contains the semantic HTML structure of the application.
 
 Includes:
 
 - Header and navigation
 - Home section
 - Interactive anatomy section
-- Body systems section
-- Educational facts
-- Anatomy encyclopedia
-- Quiz section
+- Educational facts section
+- Anatomy AI section
+- Interactive quiz section
 - Footer
+- Newsletter form
 
 ### styles.css
 
@@ -286,8 +420,10 @@ Includes:
 - Animations
 - Responsive design
 - Form styling
-- API result styling
-- Modal styling
+- AI chat styling
+- AI message formatting
+- Loading state styling
+- Custom scrollbar styling
 
 ### app.js
 
@@ -298,8 +434,7 @@ Responsibilities:
 - Import JavaScript modules
 - Initialize application functionality
 - Initialize interactive anatomy
-- Initialize body systems
-- Initialize encyclopedia
+- Initialize Anatomy AI
 - Initialize quiz
 - Initialize validation
 - Initialize newsletter
@@ -314,14 +449,28 @@ Handles:
 - Organ selection
 - Dynamic organ information
 - Active card highlighting
+- Organ illustration updates
 
-### systems.js
+### ai.js
 
-Handles:
+Handles the frontend functionality of Anatomy AI.
 
-- Body system card generation
-- Body system selection
-- Dynamic information panels
+Responsibilities:
+
+- AI form submission
+- Client-side question validation
+- Asynchronous backend requests
+- JSON response processing
+- Chat message generation
+- AI response formatting
+- Loading state management
+- Error handling
+- Suggested questions
+- Clear Chat functionality
+- Anatomy section integration
+- Footer topic integration
+
+AI-generated content is formatted using JavaScript DOM methods instead of directly inserting untrusted HTML.
 
 ### data.js
 
@@ -332,24 +481,9 @@ Includes:
 - Organ names
 - Organ descriptions
 - Organ facts
-- Body system information
+- Educational anatomy data
 - Visual color configurations
-
-### api.js
-
-Handles Wikipedia API integration.
-
-Includes:
-
-- API requests
-- Search query preparation
-- Medical content filtering
-- JSON processing
-- Loading states
-- Error handling
-- Empty results
-- Dynamic article rendering
-- Article modal functionality
+- Legacy body system information
 
 ### quiz.js
 
@@ -370,95 +504,353 @@ Handles:
 
 Handles client-side quiz form validation and custom feedback.
 
+Responsibilities:
+
+- Validate required fields
+- Validate the player's name
+- Validate topic selection
+- Validate question count
+- Validate difficulty selection
+- Display validation errors
+- Start the quiz after successful validation
+
 ### newsletter.js
 
-Handles newsletter email validation and footer interactions.
+Handles:
 
-### AGENTS.md
+- Newsletter email validation
+- Custom validation messages
+- Demonstration subscription feedback
+- Footer interactions
 
-Contains project-specific development instructions, coding rules, AI usage rules, security requirements, and testing guidelines.
+### server.js
+
+Contains the backend server of the application.
+
+Responsibilities:
+
+- Initialize the Express server
+- Load environment variables
+- Serve frontend files
+- Receive AI questions
+- Validate incoming requests
+- Communicate with the Groq API
+- Apply the educational system prompt
+- Process AI-generated responses
+- Return JSON responses
+- Handle API errors
+- Apply request rate limiting
+- Support deployment on Render
+
+### package.json
+
+Contains:
+
+- Project metadata
+- Backend dependencies
+- npm project configuration
+
+### package-lock.json
+
+Stores exact dependency versions for consistent installation across different environments.
+
+### .env
+
+Stores private local environment variables.
+
+Includes:
+
+- GROQ_API_KEY
+- GROQ_MODEL
+- PORT
+
+This file must not be uploaded to GitHub.
+
+### .env.example
+
+Provides an example of the required environment configuration.
+
+It contains variable names without a real private API key.
 
 ### .gitignore
 
-Excludes unnecessary files, temporary files, environment variables, and development dependencies from Git version control.
+Prevents private and unnecessary files from being tracked by Git.
+
+Includes:
+
+- .env
+- .env.local
+- node_modules/
+
+### AGENTS.md
+
+Contains project-specific development instructions, coding rules, security requirements, AI usage rules, and testing guidelines.
+
+### api.js
+
+Legacy module used by the original Wikipedia encyclopedia feature.
+
+The current version uses ai.js and server.js for AI integration.
+
+### systems.js
+
+Legacy module used by the original interactive Body Systems section.
+
+The separate Body Systems section was removed during the website redesign.
+
+Body system topics remain available in the anatomy quiz.
 
 ## REST API Integration
 
-The application uses the Wikipedia API to retrieve educational anatomy and medical information.
+The application uses the Groq API to provide AI-generated educational anatomy explanations.
 
-### Primary REST API Endpoint
+### Frontend API Endpoint
 
-    https://en.wikipedia.org/w/rest.php/v1/search/page
+    POST /api/ask
 
-### Fallback API Endpoint
+Example request:
 
-    https://en.wikipedia.org/w/api.php
+    {
+        "question": "How does the heart work?"
+    }
+
+Example response:
+
+    {
+        "answer": "The heart is a muscular organ that pumps blood throughout the body."
+    }
+
+### External API Endpoint
+
+    https://api.groq.com/openai/v1/chat/completions
+
+### API Configuration
+
+- Provider: Groq
+- Default model: openai/gpt-oss-20b
+- Request method: POST
+- Data format: JSON
+- Authentication: Bearer API key
+- Communication: HTTPS
 
 ### API Workflow
 
-1. The user enters a search term.
-2. JavaScript validates the input.
-3. The search query is prepared.
+1. The user enters an anatomy-related question.
+2. JavaScript validates the question.
+3. The frontend displays the user's message.
 4. A loading indicator is displayed.
-5. The application sends an asynchronous API request.
-6. The API returns a JSON response.
-7. Relevant medical articles are selected.
-8. Results are dynamically displayed.
-9. The user can open a full article.
-10. Errors and empty results are handled.
+5. The frontend sends a POST request to /api/ask.
+6. The backend validates the incoming question.
+7. The backend applies request rate limiting.
+8. The backend prepares the AI request.
+9. The private API key is read from environment variables.
+10. The backend sends a request to Groq.
+11. Groq generates an educational response.
+12. The backend receives and processes the JSON response.
+13. The answer is returned to the frontend.
+14. JavaScript formats and displays the response.
+15. Loading and error states are handled.
 
-The application uses keyword-based medical filtering to improve search relevance.
+### API States
 
-The filtering system is not guaranteed to identify every medical article correctly.
+The application handles the following API states:
 
-No private API key is required.
+- Loading state
+- Success state
+- Empty response state
+- Error state
+- Invalid input state
+- Rate limit state
 
-An internet connection is required for live encyclopedia searches.
+If an API request fails, the application displays an error message and allows the user to try again.
+
+An internet connection and a valid Groq API key are required for live AI functionality.
+
+## AI System Prompt
+
+The backend uses a custom system prompt to define the AI assistant's behavior.
+
+The assistant is instructed to:
+
+- Focus on anatomy and physiology.
+- Use clear and understandable language.
+- Respond in the language of the user's question.
+- Support English, Kazakh, and Russian.
+- Explain difficult concepts step by step.
+- Organize responses using headings and lists.
+- Highlight important educational terms.
+- Provide interesting facts when appropriate.
+- Avoid unnecessary repetition.
+- Acknowledge uncertainty.
+- Avoid medical diagnosis and treatment recommendations.
+- Redirect unrelated questions to anatomy topics.
+
+The system prompt guides the assistant's behavior but does not guarantee that every generated answer is accurate.
+
+## AI Response Formatting
+
+The application implements custom Markdown-style response formatting using Vanilla JavaScript.
+
+Supported formatting includes:
+
+- Headings
+- Bold text
+- Bullet lists
+- Numbered lists
+- Paragraphs
+- Horizontal dividers
+
+The application uses:
+
+- document.createElement()
+- textContent
+- appendChild()
+- Regular expressions
+
+AI-generated text is converted into safe DOM elements.
+
+The application does not directly execute AI-generated HTML or JavaScript.
+
+## Rate Limiting
+
+The backend uses the express-rate-limit package to reduce excessive API requests.
+
+Configuration:
+
+- Time window: 60 seconds
+- Maximum requests: 20
+- Scope: Shared across all users of the AI endpoint
+- Restricted endpoint: /api/ask
+
+If the configured limit is exceeded, the backend returns HTTP status 429.
+
+This protects the application against excessive short-term API usage and helps manage the Groq API quota.
+
+The current rate limiting configuration is intended for a small educational project and is not a complete production security solution.
 
 ## Installation and Local Setup
 
 ### Requirements
 
+- Node.js 20 or newer
+- npm
+- Git
 - Visual Studio Code
 - A modern web browser
-- Live Server extension
-- Internet connection for API functionality
+- Internet connection
+- A valid Groq API key
 
-### Clone the Repository
+### Step 1. Clone the Repository
 
-    git clone https://github.com/240116052-crypto/human-body-explorer.git
+    git clone https://github.com/zarinaa11/human-body-explorer.git
 
-### Open the Project
+### Step 2. Open the Project
 
     cd human-body-explorer
 
 Open the project folder in Visual Studio Code.
 
-Right-click index.html and select:
+### Step 3. Install Dependencies
 
-    Open with Live Server
+    npm ci
 
-The application will open in your browser.
+If Windows PowerShell blocks npm.ps1, use:
 
-No npm installation is required.
+    npm.cmd ci
 
-No external JavaScript framework is required.
+### Step 4. Configure Environment Variables
+
+Create a local .env file based on .env.example.
+
+For Windows PowerShell:
+
+    Copy-Item .env.example .env
+
+Add the following configuration:
+
+    GROQ_API_KEY=your_actual_api_key
+    GROQ_MODEL=openai/gpt-oss-20b
+    PORT=3000
+
+A Groq API key can be obtained from:
+
+https://console.groq.com/keys
+
+Never commit or publicly share the real API key.
+
+### Step 5. Start the Backend Server
+
+    node server.js
+
+The server will start using the configured port.
+
+### Step 6. Open the Application
+
+Open the following address in your browser:
+
+    http://localhost:3000
+
+The frontend and backend are served through the same Express server.
+
+Live Server is not sufficient for the current AI functionality because it does not execute the Node.js backend.
+
+### Step 7. Test Anatomy AI
+
+Enter a sample question:
+
+    How does the human heart work?
+
+The AI assistant should return an educational explanation if the API key and internet connection are valid.
 
 ## Deployment
 
-The application is deployed using GitHub Pages.
+The current full-stack application is deployed using Render.
 
-Deployment configuration:
+### Deployment Configuration
 
-- Hosting Platform: GitHub Pages
-- Source: Deploy from a branch
+- Hosting Platform: Render
+- Service Type: Web Service
+- Runtime: Node.js
+- Repository: zarinaa11/human-body-explorer
 - Branch: main
-- Directory: / (root)
+- Build Command: npm ci
+- Start Command: node server.js
+- Instance Type: Free
 - HTTPS: Enabled
+- Auto-Deploy: Enabled
 
-Live Website:
+### Render Environment Variables
 
-https://240116052-crypto.github.io/human-body-explorer/
+The following variables are configured through the Render dashboard:
+
+    GROQ_API_KEY
+    GROQ_MODEL
+
+The private API key is stored in Render Environment Variables rather than in the public GitHub repository.
+
+Render provides the PORT environment variable automatically.
+
+The backend listens on 0.0.0.0 to accept incoming network requests.
+
+### Live Website
+
+https://human-body-explorer.onrender.com
+
+The Render deployment serves both the frontend and backend.
+
+GitHub is used for source code storage and version control.
+
+The original GitHub Pages deployment cannot execute the Node.js backend.
+
+### Free Hosting Limitations
+
+The application uses a free Render instance.
+
+The service may become inactive when it is not used.
+
+The first request after a period of inactivity may take longer while the server starts again.
+
+AI functionality is also subject to Groq API availability and usage limits.
 
 ## Accessibility
 
@@ -472,21 +864,38 @@ The application includes accessibility features such as:
 - ARIA live regions
 - Visible keyboard focus
 - Keyboard-accessible controls
-- Reduced motion support
+- Reduced motion support in the existing interface
+- Accessible form validation feedback
 
 ## Security and Privacy
 
-- No private API keys are included.
-- No passwords are stored.
+The application uses the following security practices:
+
+- Private API credentials are stored in environment variables.
+- The .env file is excluded from Git.
+- The public .env.example file contains no real API key.
+- The frontend does not directly access the private Groq API key.
+- AI requests are processed by the backend.
+- Client-side input validation is implemented.
+- Server-side input validation is implemented.
+- Request body size is limited.
+- AI request rate limiting is implemented.
+- AI response text is rendered using safe DOM methods.
+- External API requests use HTTPS.
+- The server does not intentionally serve private configuration files.
 - No user account is required.
-- Newsletter subscription is a demonstration.
-- External API text is rendered using safe DOM methods.
-- HTTPS endpoints are used.
-- Environment files are excluded through .gitignore.
+- No passwords are collected.
+- Newsletter functionality is a demonstration.
+
+User questions submitted to Anatomy AI are sent to Groq for response generation.
+
+Users should not submit personal medical records, passwords, private information, or other sensitive personal data.
+
+The application does not include a persistent chat database.
 
 ## Testing
 
-The application includes the following testing areas:
+The following areas are included in the manual testing checklist.
 
 ### Interactive Anatomy
 
@@ -494,23 +903,40 @@ The application includes the following testing areas:
 - Hotspot selection
 - Dynamic organ information
 - Active card highlighting
+- Learn More link integration
 
-### Body Systems
+### Anatomy AI
 
-- System card selection
-- Dynamic system information
-
-### API Integration
-
-- Valid medical search
-- Multilingual search
-- Loading state
+- Valid anatomy questions
+- English responses
+- Kazakh responses
+- Russian responses
+- Empty input validation
+- Minimum input length
+- Maximum input length
+- Loading indicator
 - Successful API response
-- Empty search results
-- Invalid search input
-- Network error handling
-- Retry functionality
-- Article modal functionality
+- Empty AI response handling
+- API error handling
+- Suggested questions
+- Clear Chat functionality
+- Formatted headings
+- Bold text
+- Bullet lists
+- Numbered lists
+
+### Backend
+
+- Express server startup
+- Environment variable loading
+- API authentication
+- POST request handling
+- JSON response processing
+- Server-side input validation
+- Rate limiting
+- API timeout handling
+- Error response handling
+- Render deployment
 
 ### Quiz
 
@@ -523,6 +949,7 @@ The application includes the following testing areas:
 - Incorrect answer feedback
 - Progress indicator
 - Final score
+- Percentage calculation
 - Quiz restart
 
 ### Form Validation
@@ -530,7 +957,8 @@ The application includes the following testing areas:
 - Empty required fields
 - Invalid input
 - Valid input
-- Custom feedback
+- Custom error messages
+- Success feedback
 
 ### Responsive Design
 
@@ -538,8 +966,46 @@ The application includes the following testing areas:
 - Tablet layout
 - Mobile layout
 - Mobile navigation
+- Responsive AI chat
 
-Core API and quiz functionality were manually tested during development.
+### Deployment Testing
+
+- Website availability
+- Image loading
+- CSS loading
+- JavaScript functionality
+- Online AI communication
+- Online quiz functionality
+- Environment variable configuration
+
+The AI assistant was manually tested locally and on the Render deployment.
+
+The rate limiting update was tested locally during development.
+
+The complete checklist should be repeated after the final deployment.
+
+## Git and GitHub Workflow
+
+Git and GitHub are used for version control and team collaboration.
+
+The development workflow includes:
+
+- Incremental source code updates
+- Meaningful commit messages
+- Repository synchronization
+- Merge conflict resolution
+- Project documentation
+- Automatic deployment through Render
+
+Example commit messages:
+
+- Redesign website and integrate Anatomy AI with secure backend
+- Fix Render port binding
+- Add rate limiting to protect Anatomy AI API
+
+Changes are committed to the repository and pushed to the main branch.
+
+Render automatically deploys new changes when Auto-Deploy is enabled.
 
 ## Team Members and Responsibilities
 
@@ -547,12 +1013,14 @@ Core API and quiz functionality were manually tested during development.
 
 Role: UI/UX Designer, Frontend Developer & Project Leader
 
-Responsible files:
+Primary responsible files:
+
 - styles.css
 - app.js
 - README.md
 
 Responsibilities:
+
 - Figma UI/UX design
 - CSS styling and animations
 - PerfectPixel alignment
@@ -560,40 +1028,43 @@ Responsibilities:
 - JavaScript module integration
 - Project documentation
 - GitHub repository management
-- GitHub Pages deployment
+- Deployment coordination
 
 ### Batyrkhanuly Bekzhan — 240116071
 
 Role: HTML & Interactive Anatomy Developer
 
-Responsible files:
+Primary responsible files:
+
 - index.html
 - js/anatomy.js
-- js/systems.js
 - js/data.js
+- js/systems.js (original version)
 
 Responsibilities:
+
 - Semantic HTML5 structure
 - Interactive anatomy hotspots
 - Dynamic organ cards
-- Body systems functionality
 - Educational anatomy content
 - Interactive component testing
+- Original Body Systems implementation
 
 ### Baysalbayev Nurtolgan — 240116057
 
 Role: API & JavaScript Developer
 
-Responsible files:
-- js/api.js
+Primary responsible files:
+
+- js/api.js (original version)
 - js/quiz.js
 - js/validation.js
 - js/newsletter.js
 - AGENTS.md
 
 Responsibilities:
-- Wikipedia REST API integration
-- Encyclopedia search functionality
+
+- Original Wikipedia REST API integration
 - Asynchronous API requests
 - JSON data processing
 - Quiz functionality
@@ -603,18 +1074,83 @@ Responsibilities:
 - Error handling
 - Development guidelines
 
-## AI Usage Disclosure
+### Extended Project Components
+
+The updated version also includes:
+
+- Anatomy AI frontend module
+- Node.js backend
+- Groq API integration
+- Environment variable configuration
+- Rate limiting
+- Render deployment
+
+The team is responsible for reviewing and understanding the complete application, including the newly added components.
+
+Individual contributions should be reflected accurately in the GitHub commit history.
 
 ## AI Usage Disclosure
 
 AI-assisted tools were used during project development.
 
-- ChatGPT: coding assistance, debugging, and documentation.
-- Figma AI: UI/UX design and visual prototyping.
+### ChatGPT
+
+Used for:
+
+- Coding assistance
+- JavaScript explanations
+- Debugging
+- Backend integration assistance
+- AI response formatting
+- Deployment troubleshooting
+- Project documentation
+
+### Figma AI
+
+Used for:
+
+- UI/UX design assistance
+- Visual prototyping
+- Design exploration
+
+### GitHub Copilot
 
 GitHub Copilot was installed and tested, but technical issues prevented its successful use.
 
-The team reviewed and tested the implementation and is responsible for understanding the final code.
+### Groq AI
+
+Groq AI is integrated into the application as a functional educational feature.
+
+Its purpose is to generate anatomy-related explanations for website users.
+
+The team is responsible for reviewing, testing, understanding, and explaining the final implementation.
+
+## Current Limitations
+
+- AI-generated answers may contain inaccuracies.
+- AI functionality requires internet access.
+- API usage is subject to Groq limits.
+- The free Render server may have a delayed startup.
+- The current chat history is not permanently stored.
+- Each AI request is processed independently.
+- The assistant does not provide persistent conversation memory.
+- The Markdown formatter supports basic formatting rather than the complete Markdown specification.
+- Newsletter functionality is a demonstration.
+- The rate limiter uses a shared request limit across users.
+
+## Future Improvements
+
+Possible future improvements include:
+
+- Conversation memory
+- Persistent chat history
+- AI response copy functionality
+- Additional anatomy illustrations
+- More educational topics
+- Improved AI response formatting
+- Additional quiz questions
+- Improved accessibility
+- Advanced request protection
 
 ## Educational Disclaimer
 
@@ -622,21 +1158,34 @@ Human Body Explorer is intended for educational purposes only.
 
 The application does not provide professional medical advice, diagnosis, or treatment.
 
-Medical and anatomical information retrieved from Wikipedia is attributed to its original source.
+AI-generated information may contain mistakes and should be checked against reliable educational and medical sources.
+
+Users should consult qualified healthcare professionals for personal medical concerns.
 
 ## References
 
-- Wikipedia: https://www.wikipedia.org/
-- MediaWiki REST API: https://www.mediawiki.org/wiki/API:REST_API
+- Groq: https://groq.com/
+- Groq Documentation: https://console.groq.com/docs
+- Node.js: https://nodejs.org/
+- Express.js: https://expressjs.com/
+- Express Rate Limit: https://express-rate-limit.mintlify.app/
+- Render Documentation: https://render.com/docs
 - MDN Web Docs: https://developer.mozilla.org/
-- GitHub Pages: https://pages.github.com/
+- GitHub: https://github.com/
+- Figma: https://www.figma.com/
 - Google Fonts: https://fonts.google.com/
 
 ## Course Information
 
 - University: SDU University
 - Course: PED 379 — Web Programming
-- Assignment: Midterm 2 Project
+- Original Assignment: Midterm 2 Project
 - Section: 05
 - Academic Year: 2026–2027
 - Project Name: Human Body Explorer
+
+## Project Status
+
+The application includes interactive anatomy, educational facts, an interactive quiz, client-side validation, AI-powered educational assistance, secure backend API integration, and online deployment through Render.
+
+Developed with curiosity and a passion for interactive learning.
