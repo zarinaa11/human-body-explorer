@@ -7,7 +7,7 @@ Purpose: Anatomy AI Backend
 */
 
 require("dotenv").config();
-
+const { rateLimit } = require("express-rate-limit");
 const express = require("express");
 const path = require("path");
 
@@ -17,6 +17,19 @@ const API_KEY = process.env.GROQ_API_KEY;
 const MODEL = process.env.GROQ_MODEL || "openai/gpt-oss-20b";
 
 app.use(express.json({ limit: "16kb" }));
+// Protect the AI endpoint from excessive requests
+const aiLimiter = rateLimit({
+    windowMs: 60 * 1000,
+    limit: 20,
+    keyGenerator: () => "anatomy-ai",
+    standardHeaders: "draft-8",
+    legacyHeaders: false,
+    message: {
+        error: "Too many requests. Please try again in a minute."
+    }
+});
+
+app.use("/api/ask", aiLimiter);
 
 // Check API configuration
 if (!API_KEY) {
