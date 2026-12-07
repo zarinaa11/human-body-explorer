@@ -171,7 +171,9 @@ app.post("/api/ask", async (req, res) => {
 });
 
 // Start local server
-app.listen(PORT, "127.0.0.1", () => {
-    console.log(`Server running at http://localhost:${PORT}`);
+const HOST = process.env.HOST || "127.0.0.1";
+
+app.listen(PORT, "0.0.0.0", () => {
+    console.log(`Server running on port ${PORT}`);
     console.log("Anatomy AI is ready!");
 });
